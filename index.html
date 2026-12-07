@@ -262,6 +262,12 @@ function goHome() {
     hideAll();
     document.getElementById("homeSection").style.display = "block";
 }
+function chooseMode(mode) {
+    window.selectedMode = mode;
+
+    document.getElementById("tournamentList").innerHTML =
+        "<h3>" + mode + " Tournaments</h3><p>Loading tournaments...</p>";
+}
 </script>
 
 <script type="module">
