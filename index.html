@@ -2,78 +2,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aryan Free Fire Tournament</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Name - Free Fire Tournament</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101820;
-            color: white;
-            text-align: center;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        header {
-            padding: 30px 15px;
-            background: #1c2935;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: #080b10;
+}
 
-        h1 {
-            color: #ffb400;
-        }
+header {
+    text-align: center;
+    padding: 25px 10px;
+    background: #111820;
+    border-bottom: 2px solid #ff7626;
+}
 
-        .container {
-            margin: 50px auto;
-            padding: 20px;
-        }
+header h1 {
+    color: #ff9a36;
+    font-size: 34px;
+    margin: 5px;
+    text-shadow: 0 0 15px #ff6a00;
+}
 
-        .option {
-            display: block;
-            width: 80%;
-            max-width: 300px;
-            margin: 20px auto;
-            padding: 18px;
-            border: none;
-            border-radius: 10px;
-            font-size: 20px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+header h2 {
+    margin: 8px;
+    letter-spacing: 3px;
+}
 
-        .register {
-            background: #ffb400;
-            color: black;
-        }
+header p {
+    color: #d2b8a0;
+}
 
-        .results {
-            background: #00b894;
-            color: white;
-        }
-    </style>
+/* Battlefield background */
+
+#homeSection,
+#registrationSection {
+    min-height: 85vh;
+    background:
+        linear-gradient(
+            rgba(5, 9, 15, 0.58),
+            rgba(5, 9, 15, 0.85)
+        ),
+        url("battlefield.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    padding: 35px 15px;
+}
+
+/* Main headings */
+
+.main-content {
+    padding-top: 50px;
+    text-align: center;
+}
+
+.main-content h2 {
+    color: #ffad50;
+    font-size: 27px;
+    text-shadow: 0 0 12px #ff6a00;
+}
+
+/* Gaming buttons */
+
+.game-button {
+    display: block;
+    position: relative;
+    width: 90%;
+    max-width: 340px;
+    margin: 25px auto;
+    padding: 18px 12px;
+    color: white;
+    background: linear-gradient(
+        110deg,
+        #222a32,
+        #111820,
+        #29201b
+    );
+    border: 2px solid #d66a2b;
+    border-left: 6px solid #ff8a32;
+    border-radius: 5px;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow:
+        0 0 10px #ff751c55,
+        inset 0 0 15px #ff8a221c;
+    transition: 0.3s;
+}
+
+.game-button:hover {
+    transform: scale(1.04);
+    border-color: #ffc078;
+    box-shadow:
+        0 0 22px #ff751c,
+        inset 0 0 20px #ff8a2244;
+    color: #ffbd75;
+}
+
+.game-button span {
+    display: block;
+    font-size: 11px;
+    color: #ffb16b;
+    margin-top: 6px;
+    letter-spacing: 2px;
+}
+
+/* Tournament cards */
+
+.tournament-card {
+    max-width: 380px;
+    margin: 22px auto;
+    padding: 22px;
+    text-align: left;
+    background: rgba(12, 17, 24, 0.88);
+    border: 1px solid #a9552c;
+    border-left: 5px solid #ff872f;
+    box-shadow: 0 0 18px #ff681c30;
+}
+
+.tournament-card h3 {
+    color: #ffad50;
+    font-size: 22px;
+}
+
+.tournament-card p {
+    color: #d0c6bd;
+    line-height: 1.6;
+}
+
+.status {
+    color: #ffbd76;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.card-button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #a9431c, #ff8b2d);
+    border: 1px solid #ffc078;
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.card-button:hover {
+    box-shadow: 0 0 18px #ff782c;
+}
+
+footer {
+    text-align: center;
+    padding: 18px;
+    background: #111820;
+    color: #a9a9a9;
+    font-size: 12px;
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Aryan</h1>
-        <h2>FREE FIRE TOURNAMENT</h2>
-        <p>Compete • Play • Win</p>
-    </header>
+<header>
+    <h1>Name</h1>
+    <h2>FREE FIRE TOURNAMENT</h2>
+    <p>⚔ COMPETE • PLAY • WIN ⚔</p>
+</header>
 
-    <div class="container">
-        <h2>Welcome, Players!</h2>
-        <p>Choose an option below</p>
+<!-- HOME PAGE -->
 
-        <button class="option register">
-            Registration
+<div id="homeSection">
+    <div class="main-content">
+        <h2>WELCOME, SOLDIER!</h2>
+        <p>YOUR BATTLE STARTS HERE</p>
+
+        <button class="game-button" onclick="showRegistration()">
+            ⚔ REGISTRATION
+            <span>JOIN THE BATTLE</span>
         </button>
 
-        <button class="option results">
-            Results
+        <button class="game-button" onclick="showResults()">
+            🏆 RESULTS
+            <span>VIEW THE CHAMPIONS</span>
         </button>
     </div>
+</div>
+
+<!-- REGISTRATION PAGE -->
+
+<div id="registrationSection" style="display:none;">
+    <div class="main-content">
+        <h2>SELECT YOUR BATTLE</h2>
+        <p>CHOOSE YOUR GAME MODE</p>
+    </div>
+
+    <div class="tournament-card">
+        <span class="status">BATTLE MODE 01</span>
+        <h3>🎯 SOLO TOURNAMENT</h3>
+        <p>Fight alone. Survive against every opponent.
+        Become the last player standing!</p>
+
+        <button class="card-button">
+            SELECT SOLO
+        </button>
+    </div>
+
+    <div class="tournament-card">
+        <span class="status">BATTLE MODE 02</span>
+        <h3>⚔ SQUAD TOURNAMENT</h3>
+        <p>Build your team. Fight together.
+        Claim victory with your squad!</p>
+
+        <button class="card-button">
+            SELECT SQUAD
+        </button>
+    </div>
+
+    <button class="game-button" onclick="goHome()">
+        ← BACK TO HOME
+    </button>
+</div>
+
+<!-- RESULTS PLACEHOLDER -->
+
+<div id="resultsSection" style="display:none;">
+    <div class="main-content">
+        <h2>🏆 TOURNAMENT RESULTS</h2>
+        <p>CHAMPIONS WILL BE DISPLAYED HERE</p>
+
+        <button class="game-button" onclick="goHome()">
+            ← BACK TO HOME
+        </button>
+    </div>
+</div>
+
+<footer>
+    © 2026 Name | Tournament Arena
+</footer>
+
+<script>
+function hideAll() {
+    document.getElementById("homeSection").style.display = "none";
+    document.getElementById("registrationSection").style.display = "none";
+    document.getElementById("resultsSection").style.display = "none";
+}
+
+function showRegistration() {
+    hideAll();
+    document.getElementById("registrationSection").style.display = "block";
+}
+
+function showResults() {
+    hideAll();
+    document.getElementById("resultsSection").style.display = "block";
+}
+
+function goHome() {
+    hideAll();
+    document.getElementById("homeSection").style.display = "block";
+}
+</script>
 
 </body>
 </html>
