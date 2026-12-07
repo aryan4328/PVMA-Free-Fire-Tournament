@@ -133,6 +133,11 @@ header p { color: #d2b8a0; }
     cursor: pointer;
 }
 
+.card-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .form-card label {
     display: block;
     text-align: left;
@@ -263,28 +268,60 @@ footer {
 
         <form id="playerForm">
             <label for="playerName">Player Name</label>
-            <input id="playerName" type="text" placeholder="Enter your name" required>
+            <input
+                id="playerName"
+                type="text"
+                minlength="2"
+                maxlength="40"
+                placeholder="Enter your name"
+                required
+            >
 
             <label for="playerUID">Free Fire UID</label>
-            <input id="playerUID" type="text" placeholder="Enter your game UID" required>
+            <input
+                id="playerUID"
+                type="text"
+                maxlength="30"
+                placeholder="Enter your game UID"
+                required
+            >
 
             <label for="playerPhone">Mobile Number</label>
-            <input id="playerPhone" type="tel" placeholder="Enter mobile number" required>
+            <input
+                id="playerPhone"
+                type="tel"
+                inputmode="numeric"
+                pattern="[0-9]{10,15}"
+                minlength="10"
+                maxlength="15"
+                placeholder="Enter 10-digit mobile number"
+                required
+            >
 
             <div id="squadFields" class="hidden">
                 <label for="teamName">Team Name</label>
-                <input id="teamName" type="text" placeholder="Enter team name">
+                <input
+                    id="teamName"
+                    type="text"
+                    minlength="2"
+                    maxlength="40"
+                    placeholder="Enter team name"
+                >
 
                 <label for="teamMembers">Team Members' Names and UIDs</label>
-                <textarea id="teamMembers" placeholder="Enter other team members' details"></textarea>
+                <textarea
+                    id="teamMembers"
+                    maxlength="500"
+                    placeholder="Enter other team members' details"
+                ></textarea>
             </div>
 
-            <button class="card-button" type="submit">
+            <button class="card-button" id="submitButton" type="submit">
                 SUBMIT REGISTRATION
             </button>
         </form>
 
-        <p id="formMessage" class="message"></p>
+        <p id="formMessage" class="message" aria-live="polite"></p>
     </div>
 
     <button class="game-button" onclick="backToTournaments()">
@@ -322,9 +359,10 @@ footer {
     © 2026 PVMA | Tournament Arena
 </footer>
 
+<!-- PAGE NAVIGATION -->
 <script>
-let selectedMode = "";
-let selectedTournament = null;
+window.selectedMode = "";
+window.selectedTournament = null;
 
 const sections = [
     "homeSection",
@@ -358,7 +396,7 @@ function showResults() {
 }
 
 function chooseMode(mode) {
-    selectedMode = mode;
+    window.selectedMode = mode;
     hideAll();
 
     document.getElementById("tournamentSection").classList.remove("hidden");
@@ -384,38 +422,41 @@ function backToModes() {
 }
 
 function openPlayerForm(tournament) {
-    selectedTournament = tournament;
+    window.selectedTournament = tournament;
+    window.selectedMode = tournament.category || window.selectedMode;
+
     hideAll();
 
     document.getElementById("playerFormSection").classList.remove("hidden");
+
     document.getElementById("selectedTournamentName").textContent =
         tournament.name || "Tournament";
 
     document.getElementById("selectedTournamentDetails").textContent =
-        "Mode: " + selectedMode +
+        "Mode: " + window.selectedMode +
         " | Date: " + (tournament.date || "Not specified") +
         " | Time: " + (tournament.time || "Not specified") +
         " | Entry Fee: ₹" + (tournament.entryFee ?? 0);
 
+    const isSquad = window.selectedMode === "Squad";
+
     document.getElementById("squadFields").classList.toggle(
-        "hidden", selectedMode !== "Squad"
+        "hidden", !isSquad
     );
+
+    document.getElementById("teamName").required = isSquad;
+    document.getElementById("teamMembers").required = isSquad;
 
     document.getElementById("formMessage").textContent = "";
     document.getElementById("playerForm").reset();
 }
 
+window.openPlayerForm = openPlayerForm;
+
 function backToTournaments() {
     hideAll();
     document.getElementById("tournamentSection").classList.remove("hidden");
 }
-
-document.getElementById("playerForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    document.getElementById("formMessage").textContent =
-        "Frontend form test successful. Registration saving will be enabled later.";
-});
 
 function showResultsMode(mode) {
     const list = document.getElementById("resultsList");
@@ -434,7 +475,7 @@ function showResultsMode(mode) {
 }
 </script>
 
-<!-- FIREBASE CONNECTION -->
+<!-- FIREBASE CONNECTION AND REGISTRATION SAVING -->
 <script type="module">
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -442,7 +483,9 @@ import { initializeApp } from
 import {
     getFirestore,
     collection,
-    getDocs
+    getDocs,
+    addDoc,
+    serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
@@ -458,6 +501,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// LOAD TOURNAMENTS FROM FIRESTORE
 async function loadTournaments(mode) {
     const list = document.getElementById("tournamentList");
 
@@ -524,35 +568,111 @@ async function loadTournaments(mode) {
 }
 
 window.loadTournaments = loadTournaments;
-window.openPlayerForm = (tournament) => {
-    document.getElementById("playerFormSection").classList.remove("hidden");
-    document.getElementById("tournamentSection").classList.add("hidden");
 
-    // Use the existing frontend navigation function.
-    const event = new CustomEvent("openTournamentForm", {
-        detail: tournament
-    });
-    document.dispatchEvent(event);
-};
+// SAVE PLAYER REGISTRATION TO FIRESTORE
+const playerForm = document.getElementById("playerForm");
+const submitButton = document.getElementById("submitButton");
+const formMessage = document.getElementById("formMessage");
 
-// Connect the form-opening action to the main page script.
-document.addEventListener("openTournamentForm", (event) => {
-    const tournament = event.detail;
-    document.getElementById("selectedTournamentName").textContent =
-        tournament.name || "Tournament";
+playerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-    document.getElementById("selectedTournamentDetails").textContent =
-        "Mode: " + tournament.category +
-        " | Date: " + (tournament.date || "Not specified") +
-        " | Time: " + (tournament.time || "Not specified") +
-        " | Entry Fee: ₹" + (tournament.entryFee ?? 0);
+    const tournament = window.selectedTournament;
+    const category = window.selectedMode;
 
-    document.getElementById("squadFields").classList.toggle(
-        "hidden", tournament.category !== "Squad"
-    );
+    if (!tournament || !tournament.id) {
+        formMessage.textContent =
+            "Please select a tournament before registering.";
+        return;
+    }
 
-    document.getElementById("formMessage").textContent = "";
-    document.getElementById("playerForm").reset();
+    const playerName =
+        document.getElementById("playerName").value.trim();
+
+    const playerUID =
+        document.getElementById("playerUID").value.trim();
+
+    const playerPhone =
+        document.getElementById("playerPhone").value.trim();
+
+    const teamName = category === "Squad"
+        ? document.getElementById("teamName").value.trim()
+        : "";
+
+    const teamMembers = category === "Squad"
+        ? document.getElementById("teamMembers").value.trim()
+        : "";
+
+    // EXTRA VALIDATION
+    if (playerName.length < 2 || playerName.length > 40) {
+        formMessage.textContent =
+            "Player name must be between 2 and 40 characters.";
+        return;
+    }
+
+    if (playerUID.length < 1 || playerUID.length > 30) {
+        formMessage.textContent = "Please enter a valid Free Fire UID.";
+        return;
+    }
+
+    if (!/^[0-9]{10,15}$/.test(playerPhone)) {
+        formMessage.textContent =
+            "Enter a valid mobile number using 10 to 15 digits only.";
+        return;
+    }
+
+    if (category === "Squad") {
+        if (teamName.length < 2 || teamName.length > 40) {
+            formMessage.textContent =
+                "Team name must be between 2 and 40 characters.";
+            return;
+        }
+
+        if (teamMembers.length < 1 || teamMembers.length > 500) {
+            formMessage.textContent =
+                "Please enter team members' details (maximum 500 characters).";
+            return;
+        }
+    }
+
+    if (category !== "Solo" && category !== "Squad") {
+        formMessage.textContent = "Invalid tournament category.";
+        return;
+    }
+
+    // PREVENT MULTIPLE SUBMISSIONS
+    submitButton.disabled = true;
+    submitButton.textContent = "SUBMITTING...";
+    formMessage.textContent = "Submitting your registration...";
+
+    try {
+        await addDoc(collection(db, "registrations"), {
+            playerName: playerName,
+            playerUID: playerUID,
+            playerPhone: playerPhone,
+            category: category,
+            tournamentId: tournament.id,
+            tournamentName: tournament.name || "Tournament",
+            teamName: teamName,
+            teamMembers: teamMembers,
+            status: "Pending",
+            createdAt: serverTimestamp()
+        });
+
+        formMessage.textContent =
+            "Registration submitted successfully! Your status is Pending.";
+
+        playerForm.reset();
+
+    } catch (error) {
+        console.error("Registration error:", error);
+
+        formMessage.textContent =
+            "Registration failed. Please check your internet connection and try again.";
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "SUBMIT REGISTRATION";
+    }
 });
 
 console.log("Firebase connected successfully!");
