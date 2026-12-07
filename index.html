@@ -199,7 +199,6 @@ footer {
     <p>⚔ COMPETE • PLAY • WIN ⚔</p>
 </header>
 
-<!-- HOME PAGE -->
 <section id="homeSection" class="page">
     <div class="main-content">
         <h2>WELCOME, SOLDIER!</h2>
@@ -217,7 +216,6 @@ footer {
     </div>
 </section>
 
-<!-- REGISTRATION MODE PAGE -->
 <section id="registrationSection" class="page hidden">
     <div class="main-content">
         <h2>SELECT YOUR BATTLE</h2>
@@ -244,7 +242,6 @@ footer {
     </div>
 </section>
 
-<!-- TOURNAMENT LISTING PAGE -->
 <section id="tournamentSection" class="page hidden">
     <div class="main-content">
         <h2 id="tournamentHeading">UPCOMING TOURNAMENTS</h2>
@@ -260,7 +257,6 @@ footer {
     </button>
 </section>
 
-<!-- PLAYER REGISTRATION FORM PAGE -->
 <section id="playerFormSection" class="page hidden">
     <div class="main-content">
         <h2>PLAYER REGISTRATION</h2>
@@ -274,85 +270,40 @@ footer {
         <form id="playerForm">
 
             <label for="playerName">Player 1 Name</label>
-            <input
-                id="playerName"
-                type="text"
-                minlength="2"
-                maxlength="40"
-                placeholder="Enter Player 1 name"
-                required
-            >
+            <input id="playerName" type="text" minlength="2"
+                maxlength="40" placeholder="Enter Player 1 name" required>
 
             <label for="playerUID">Player 1 Free Fire UID</label>
-            <input
-                id="playerUID"
-                type="text"
-                maxlength="30"
-                placeholder="Enter Player 1 game UID"
-                required
-            >
+            <input id="playerUID" type="text" maxlength="30"
+                placeholder="Enter Player 1 game UID" required>
 
-            <!-- DUO FIELDS -->
             <div id="duoFields" class="hidden">
-
                 <label for="player2Name">Player 2 Name</label>
-                <input
-                    id="player2Name"
-                    type="text"
-                    minlength="2"
-                    maxlength="40"
-                    placeholder="Enter Player 2 name"
-                >
+                <input id="player2Name" type="text" minlength="2"
+                    maxlength="40" placeholder="Enter Player 2 name">
 
                 <label for="player2UID">Player 2 Free Fire UID</label>
-                <input
-                    id="player2UID"
-                    type="text"
-                    maxlength="30"
-                    placeholder="Enter Player 2 game UID"
-                >
+                <input id="player2UID" type="text" maxlength="30"
+                    placeholder="Enter Player 2 game UID">
 
                 <label for="duoTeamName">Team Name (Optional)</label>
-                <input
-                    id="duoTeamName"
-                    type="text"
-                    maxlength="40"
-                    placeholder="Enter team name (optional)"
-                >
-
+                <input id="duoTeamName" type="text" maxlength="40"
+                    placeholder="Enter team name (optional)">
             </div>
 
             <label for="playerPhone">Captain's Mobile Number</label>
-            <input
-                id="playerPhone"
-                type="tel"
-                inputmode="numeric"
-                pattern="[0-9]{10,15}"
-                minlength="10"
-                maxlength="15"
-                placeholder="Enter 10-digit mobile number"
-                required
-            >
+            <input id="playerPhone" type="tel" inputmode="numeric"
+                pattern="[0-9]{10,15}" minlength="10" maxlength="15"
+                placeholder="Enter 10-digit mobile number" required>
 
-            <!-- SQUAD FIELDS -->
             <div id="squadFields" class="hidden">
-
                 <label for="teamName">Team Name</label>
-                <input
-                    id="teamName"
-                    type="text"
-                    minlength="2"
-                    maxlength="40"
-                    placeholder="Enter team name"
-                >
+                <input id="teamName" type="text" minlength="2"
+                    maxlength="40" placeholder="Enter team name">
 
                 <label for="teamMembers">Team Members' Names and UIDs</label>
-                <textarea
-                    id="teamMembers"
-                    maxlength="500"
-                    placeholder="Enter other team members' details"
-                ></textarea>
-
+                <textarea id="teamMembers" maxlength="500"
+                    placeholder="Enter other team members' details"></textarea>
             </div>
 
             <button class="card-button" id="submitButton" type="submit">
@@ -368,7 +319,6 @@ footer {
     </button>
 </section>
 
-<!-- RESULTS PAGE -->
 <section id="resultsSection" class="page hidden">
     <div class="main-content">
         <h2>🏆 TOURNAMENT RESULTS</h2>
@@ -403,7 +353,6 @@ footer {
     © 2026 MVP | Free Fire Tournament Arena
 </footer>
 
-<!-- PAGE NAVIGATION -->
 <script>
 window.selectedMode = "";
 window.selectedTournament = null;
@@ -470,7 +419,6 @@ function openPlayerForm(tournament) {
     window.selectedMode = tournament.category || window.selectedMode;
 
     hideAll();
-
     document.getElementById("playerFormSection").classList.remove("hidden");
 
     document.getElementById("selectedTournamentName").textContent =
@@ -485,17 +433,11 @@ function openPlayerForm(tournament) {
     const isSquad = window.selectedMode === "Squad";
     const isDuo = window.selectedMode === "Duo";
 
-    document.getElementById("squadFields").classList.toggle(
-        "hidden", !isSquad
-    );
-
-    document.getElementById("duoFields").classList.toggle(
-        "hidden", !isDuo
-    );
+    document.getElementById("squadFields").classList.toggle("hidden", !isSquad);
+    document.getElementById("duoFields").classList.toggle("hidden", !isDuo);
 
     document.getElementById("teamName").required = isSquad;
     document.getElementById("teamMembers").required = isSquad;
-
     document.getElementById("player2Name").required = isDuo;
     document.getElementById("player2UID").required = isDuo;
 
@@ -527,7 +469,6 @@ function showResultsMode(mode) {
 }
 </script>
 
-<!-- FIREBASE CONNECTION AND REGISTRATION SAVING -->
 <script type="module">
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
@@ -553,7 +494,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// LOAD TOURNAMENTS FROM FIRESTORE
 async function loadTournaments(mode) {
     const list = document.getElementById("tournamentList");
 
@@ -568,7 +508,12 @@ async function loadTournaments(mode) {
         snapshot.forEach((documentSnapshot) => {
             const tournament = documentSnapshot.data();
 
-            if (tournament.category !== mode) return;
+            // UPDATED CATEGORY MATCHING
+            const category = String(tournament.category || "")
+                .trim()
+                .toLowerCase();
+
+            if (category !== String(mode).trim().toLowerCase()) return;
 
             count++;
 
@@ -621,7 +566,6 @@ async function loadTournaments(mode) {
 
 window.loadTournaments = loadTournaments;
 
-// SAVE PLAYER REGISTRATION TO FIRESTORE
 const playerForm = document.getElementById("playerForm");
 const submitButton = document.getElementById("submitButton");
 const formMessage = document.getElementById("formMessage");
@@ -638,34 +582,24 @@ playerForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    const playerName =
-        document.getElementById("playerName").value.trim();
-
-    const playerUID =
-        document.getElementById("playerUID").value.trim();
-
-    const playerPhone =
-        document.getElementById("playerPhone").value.trim();
+    const playerName = document.getElementById("playerName").value.trim();
+    const playerUID = document.getElementById("playerUID").value.trim();
+    const playerPhone = document.getElementById("playerPhone").value.trim();
 
     const player2Name = category === "Duo"
-        ? document.getElementById("player2Name").value.trim()
-        : "";
+        ? document.getElementById("player2Name").value.trim() : "";
 
     const player2UID = category === "Duo"
-        ? document.getElementById("player2UID").value.trim()
-        : "";
+        ? document.getElementById("player2UID").value.trim() : "";
 
     const teamName = category === "Squad"
         ? document.getElementById("teamName").value.trim()
         : category === "Duo"
-            ? document.getElementById("duoTeamName").value.trim()
-            : "";
+            ? document.getElementById("duoTeamName").value.trim() : "";
 
     const teamMembers = category === "Squad"
-        ? document.getElementById("teamMembers").value.trim()
-        : "";
+        ? document.getElementById("teamMembers").value.trim() : "";
 
-    // PLAYER 1 VALIDATION
     if (playerName.length < 2 || playerName.length > 40) {
         formMessage.textContent =
             "Player 1 name must be between 2 and 40 characters.";
@@ -677,14 +611,12 @@ playerForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    // PHONE VALIDATION
     if (!/^[0-9]{10,15}$/.test(playerPhone)) {
         formMessage.textContent =
             "Enter a valid mobile number using 10 to 15 digits only.";
         return;
     }
 
-    // DUO VALIDATION
     if (category === "Duo") {
         if (player2Name.length < 2 || player2Name.length > 40) {
             formMessage.textContent =
@@ -705,7 +637,6 @@ playerForm.addEventListener("submit", async (event) => {
         }
     }
 
-    // SQUAD VALIDATION
     if (category === "Squad") {
         if (teamName.length < 2 || teamName.length > 40) {
             formMessage.textContent =
@@ -725,23 +656,22 @@ playerForm.addEventListener("submit", async (event) => {
         return;
     }
 
-    // PREVENT MULTIPLE SUBMISSIONS
     submitButton.disabled = true;
     submitButton.textContent = "SUBMITTING...";
     formMessage.textContent = "Submitting your registration...";
 
     try {
         await addDoc(collection(db, "registrations"), {
-            playerName: playerName,
-            playerUID: playerUID,
-            player2Name: player2Name,
-            player2UID: player2UID,
-            playerPhone: playerPhone,
-            category: category,
+            playerName,
+            playerUID,
+            player2Name,
+            player2UID,
+            playerPhone,
+            category,
             tournamentId: tournament.id,
             tournamentName: tournament.name || "Tournament",
-            teamName: teamName,
-            teamMembers: teamMembers,
+            teamName,
+            teamMembers,
             status: "Pending",
             createdAt: serverTimestamp()
         });
@@ -753,7 +683,6 @@ playerForm.addEventListener("submit", async (event) => {
 
     } catch (error) {
         console.error("Registration error:", error);
-
         formMessage.textContent =
             "Registration failed. Please check your internet connection and try again.";
     } finally {
