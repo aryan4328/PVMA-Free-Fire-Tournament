@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PVMA - Free Fire Tournament</title>
+<title>MVP - Free Fire Tournament</title>
 
 <style>
 * { box-sizing: border-box; }
@@ -194,7 +194,7 @@ footer {
 <body>
 
 <header>
-    <h1>PVMA</h1>
+    <h1>MVP</h1>
     <h2>FREE FIRE TOURNAMENT</h2>
     <p>⚔ COMPETE • PLAY • WIN ⚔</p>
 </header>
@@ -226,6 +226,11 @@ footer {
         <button class="game-button" onclick="chooseMode('Solo')">
             SOLO
             <span>INDIVIDUAL BATTLE</span>
+        </button>
+
+        <button class="game-button" onclick="chooseMode('Duo')">
+            DUO
+            <span>2 PLAYER TEAM BATTLE</span>
         </button>
 
         <button class="game-button" onclick="chooseMode('Squad')">
@@ -267,26 +272,57 @@ footer {
         <p id="selectedTournamentDetails"></p>
 
         <form id="playerForm">
-            <label for="playerName">Player Name</label>
+
+            <label for="playerName">Player 1 Name</label>
             <input
                 id="playerName"
                 type="text"
                 minlength="2"
                 maxlength="40"
-                placeholder="Enter your name"
+                placeholder="Enter Player 1 name"
                 required
             >
 
-            <label for="playerUID">Free Fire UID</label>
+            <label for="playerUID">Player 1 Free Fire UID</label>
             <input
                 id="playerUID"
                 type="text"
                 maxlength="30"
-                placeholder="Enter your game UID"
+                placeholder="Enter Player 1 game UID"
                 required
             >
 
-            <label for="playerPhone">Mobile Number</label>
+            <!-- DUO FIELDS -->
+            <div id="duoFields" class="hidden">
+
+                <label for="player2Name">Player 2 Name</label>
+                <input
+                    id="player2Name"
+                    type="text"
+                    minlength="2"
+                    maxlength="40"
+                    placeholder="Enter Player 2 name"
+                >
+
+                <label for="player2UID">Player 2 Free Fire UID</label>
+                <input
+                    id="player2UID"
+                    type="text"
+                    maxlength="30"
+                    placeholder="Enter Player 2 game UID"
+                >
+
+                <label for="duoTeamName">Team Name (Optional)</label>
+                <input
+                    id="duoTeamName"
+                    type="text"
+                    maxlength="40"
+                    placeholder="Enter team name (optional)"
+                >
+
+            </div>
+
+            <label for="playerPhone">Captain's Mobile Number</label>
             <input
                 id="playerPhone"
                 type="tel"
@@ -298,7 +334,9 @@ footer {
                 required
             >
 
+            <!-- SQUAD FIELDS -->
             <div id="squadFields" class="hidden">
+
                 <label for="teamName">Team Name</label>
                 <input
                     id="teamName"
@@ -314,6 +352,7 @@ footer {
                     maxlength="500"
                     placeholder="Enter other team members' details"
                 ></textarea>
+
             </div>
 
             <button class="card-button" id="submitButton" type="submit">
@@ -341,13 +380,18 @@ footer {
         <span>INDIVIDUAL WINNERS</span>
     </button>
 
+    <button class="game-button" onclick="showResultsMode('Duo')">
+        DUO RESULT
+        <span>2 PLAYER TEAM WINNERS</span>
+    </button>
+
     <button class="game-button" onclick="showResultsMode('Squad')">
         SQUAD RESULT
         <span>TEAM WINNERS</span>
     </button>
 
     <div id="resultsList">
-        <p class="message">Select Solo Result or Squad Result.</p>
+        <p class="message">Select a result category.</p>
     </div>
 
     <button class="game-button" onclick="goHome()">
@@ -356,7 +400,7 @@ footer {
 </section>
 
 <footer>
-    © 2026 PVMA | Tournament Arena
+    © 2026 MVP | Free Fire Tournament Arena
 </footer>
 
 <!-- PAGE NAVIGATION -->
@@ -392,7 +436,7 @@ function showResults() {
     hideAll();
     document.getElementById("resultsSection").classList.remove("hidden");
     document.getElementById("resultsList").innerHTML =
-        '<p class="message">Select Solo Result or Squad Result.</p>';
+        '<p class="message">Select a result category.</p>';
 }
 
 function chooseMode(mode) {
@@ -439,13 +483,21 @@ function openPlayerForm(tournament) {
         " | Entry Fee: ₹" + (tournament.entryFee ?? 0);
 
     const isSquad = window.selectedMode === "Squad";
+    const isDuo = window.selectedMode === "Duo";
 
     document.getElementById("squadFields").classList.toggle(
         "hidden", !isSquad
     );
 
+    document.getElementById("duoFields").classList.toggle(
+        "hidden", !isDuo
+    );
+
     document.getElementById("teamName").required = isSquad;
     document.getElementById("teamMembers").required = isSquad;
+
+    document.getElementById("player2Name").required = isDuo;
+    document.getElementById("player2UID").required = isDuo;
 
     document.getElementById("formMessage").textContent = "";
     document.getElementById("playerForm").reset();
@@ -595,32 +647,65 @@ playerForm.addEventListener("submit", async (event) => {
     const playerPhone =
         document.getElementById("playerPhone").value.trim();
 
+    const player2Name = category === "Duo"
+        ? document.getElementById("player2Name").value.trim()
+        : "";
+
+    const player2UID = category === "Duo"
+        ? document.getElementById("player2UID").value.trim()
+        : "";
+
     const teamName = category === "Squad"
         ? document.getElementById("teamName").value.trim()
-        : "";
+        : category === "Duo"
+            ? document.getElementById("duoTeamName").value.trim()
+            : "";
 
     const teamMembers = category === "Squad"
         ? document.getElementById("teamMembers").value.trim()
         : "";
 
-    // EXTRA VALIDATION
+    // PLAYER 1 VALIDATION
     if (playerName.length < 2 || playerName.length > 40) {
         formMessage.textContent =
-            "Player name must be between 2 and 40 characters.";
+            "Player 1 name must be between 2 and 40 characters.";
         return;
     }
 
     if (playerUID.length < 1 || playerUID.length > 30) {
-        formMessage.textContent = "Please enter a valid Free Fire UID.";
+        formMessage.textContent = "Please enter a valid Player 1 UID.";
         return;
     }
 
+    // PHONE VALIDATION
     if (!/^[0-9]{10,15}$/.test(playerPhone)) {
         formMessage.textContent =
             "Enter a valid mobile number using 10 to 15 digits only.";
         return;
     }
 
+    // DUO VALIDATION
+    if (category === "Duo") {
+        if (player2Name.length < 2 || player2Name.length > 40) {
+            formMessage.textContent =
+                "Player 2 name must be between 2 and 40 characters.";
+            return;
+        }
+
+        if (player2UID.length < 1 || player2UID.length > 30) {
+            formMessage.textContent = "Please enter a valid Player 2 UID.";
+            return;
+        }
+
+        if (teamName.length > 0 &&
+            (teamName.length < 2 || teamName.length > 40)) {
+            formMessage.textContent =
+                "Optional team name must be between 2 and 40 characters.";
+            return;
+        }
+    }
+
+    // SQUAD VALIDATION
     if (category === "Squad") {
         if (teamName.length < 2 || teamName.length > 40) {
             formMessage.textContent =
@@ -635,7 +720,7 @@ playerForm.addEventListener("submit", async (event) => {
         }
     }
 
-    if (category !== "Solo" && category !== "Squad") {
+    if (!["Solo", "Duo", "Squad"].includes(category)) {
         formMessage.textContent = "Invalid tournament category.";
         return;
     }
@@ -649,6 +734,8 @@ playerForm.addEventListener("submit", async (event) => {
         await addDoc(collection(db, "registrations"), {
             playerName: playerName,
             playerUID: playerUID,
+            player2Name: player2Name,
+            player2UID: player2UID,
             playerPhone: playerPhone,
             category: category,
             tournamentId: tournament.id,
