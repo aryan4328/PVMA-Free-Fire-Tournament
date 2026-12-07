@@ -275,5 +275,25 @@ function goHome() {
 }
 </script>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBH6jFY_-F20pR4M8wg20Q--2WDdCM8Z3s",
+    authDomain: "mvp-free-fire-tournament-55e74.firebaseapp.com",
+    projectId: "mvp-free-fire-tournament-55e74",
+    storageBucket: "mvp-free-fire-tournament-55e74.firebasestorage.app",
+    messagingSenderId: "665678915422",
+    appId: "1:665678915422:web:cb8acaf9fdf252d097d1cf"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  console.log("Firebase connected successfully!");
+</script>
+
+
 </body>
 </html>
