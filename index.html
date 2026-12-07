@@ -4,12 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Name - Free Fire Tournament</title>
+<title>PVMA - Free Fire Tournament</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -20,7 +18,7 @@ body {
 
 header {
     text-align: center;
-    padding: 25px 10px;
+    padding: 22px 10px;
     background: #111820;
     border-bottom: 2px solid #ff7626;
 }
@@ -35,34 +33,23 @@ header h1 {
 header h2 {
     margin: 8px;
     letter-spacing: 3px;
+    font-size: 18px;
 }
 
-header p {
-    color: #d2b8a0;
-}
+header p { color: #d2b8a0; }
 
-/* Battlefield background */
-
-#homeSection,
-#registrationSection {
-    min-height: 85vh;
+.page {
+    min-height: 80vh;
+    padding: 30px 15px;
     background:
-        linear-gradient(
-            rgba(5, 9, 15, 0.58),
-            rgba(5, 9, 15, 0.85)
-        ),
+        linear-gradient(rgba(5,9,15,.75), rgba(5,9,15,.9)),
         url("battlefield.png");
-
     background-size: cover;
     background-position: center;
-    background-attachment: scroll;
-    padding: 35px 15px;
 }
 
-/* Main headings */
-
 .main-content {
-    padding-top: 50px;
+    padding-top: 25px;
     text-align: center;
 }
 
@@ -72,42 +59,30 @@ header p {
     text-shadow: 0 0 12px #ff6a00;
 }
 
-/* Gaming buttons */
+.main-content p { color: #d2b8a0; }
 
 .game-button {
     display: block;
-    position: relative;
     width: 90%;
     max-width: 340px;
-    margin: 25px auto;
-    padding: 18px 12px;
+    margin: 22px auto;
+    padding: 17px 12px;
     color: white;
-    background: linear-gradient(
-        110deg,
-        #222a32,
-        #111820,
-        #29201b
-    );
+    background: linear-gradient(110deg,#222a32,#111820,#29201b);
     border: 2px solid #d66a2b;
     border-left: 6px solid #ff8a32;
     border-radius: 5px;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: bold;
     letter-spacing: 2px;
     cursor: pointer;
-    box-shadow:
-        0 0 10px #ff751c55,
-        inset 0 0 15px #ff8a221c;
-    transition: 0.3s;
+    box-shadow: 0 0 10px #ff751c55;
 }
 
 .game-button:hover {
-    transform: scale(1.04);
     border-color: #ffc078;
-    box-shadow:
-        0 0 22px #ff751c,
-        inset 0 0 20px #ff8a2244;
     color: #ffbd75;
+    box-shadow: 0 0 18px #ff751c;
 }
 
 .game-button span {
@@ -115,28 +90,28 @@ header p {
     font-size: 11px;
     color: #ffb16b;
     margin-top: 6px;
-    letter-spacing: 2px;
 }
 
-/* Tournament cards */
-
-.tournament-card {
-    max-width: 380px;
-    margin: 22px auto;
-    padding: 22px;
-    text-align: left;
-    background: rgba(12, 17, 24, 0.88);
+.tournament-card, .form-card, .result-card {
+    max-width: 420px;
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(12,17,24,.94);
     border: 1px solid #a9552c;
     border-left: 5px solid #ff872f;
     box-shadow: 0 0 18px #ff681c30;
+    border-radius: 5px;
 }
 
-.tournament-card h3 {
+.tournament-card h3,
+.result-card h3 {
     color: #ffad50;
-    font-size: 22px;
+    font-size: 21px;
+    margin-top: 5px;
 }
 
-.tournament-card p {
+.tournament-card p,
+.result-card p {
     color: #d0c6bd;
     line-height: 1.6;
 }
@@ -150,17 +125,48 @@ header p {
 .card-button {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(90deg, #a9431c, #ff8b2d);
+    background: linear-gradient(90deg,#a9431c,#ff8b2d);
     border: 1px solid #ffc078;
     color: white;
     font-weight: bold;
     font-size: 15px;
-    letter-spacing: 1px;
     cursor: pointer;
 }
 
-.card-button:hover {
-    box-shadow: 0 0 18px #ff782c;
+.form-card label {
+    display: block;
+    text-align: left;
+    color: #ffbd76;
+    margin: 15px 0 7px;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    color: white;
+    background: #18212b;
+    border: 1px solid #a9552c;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.form-card textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder {
+    color: #a9a9a9;
+}
+
+.message {
+    text-align: center;
+    color: #ffbd76;
+    padding: 12px;
 }
 
 footer {
@@ -170,20 +176,26 @@ footer {
     color: #a9a9a9;
     font-size: 12px;
 }
+
+.hidden { display: none !important; }
+
+@media (max-width: 480px) {
+    header h1 { font-size: 29px; }
+    .main-content h2 { font-size: 23px; }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>Name</h1>
+    <h1>PVMA</h1>
     <h2>FREE FIRE TOURNAMENT</h2>
     <p>⚔ COMPETE • PLAY • WIN ⚔</p>
 </header>
 
 <!-- HOME PAGE -->
-
-<div id="homeSection">
+<section id="homeSection" class="page">
     <div class="main-content">
         <h2>WELCOME, SOLDIER!</h2>
         <p>YOUR BATTLE STARTS HERE</p>
@@ -198,132 +210,353 @@ footer {
             <span>VIEW THE CHAMPIONS</span>
         </button>
     </div>
-</div>
+</section>
 
-<!-- REGISTRATION PAGE -->
-
-<div id="registrationSection" style="display:none;">
+<!-- REGISTRATION MODE PAGE -->
+<section id="registrationSection" class="page hidden">
     <div class="main-content">
         <h2>SELECT YOUR BATTLE</h2>
         <p>CHOOSE YOUR GAME MODE</p>
+
         <button class="game-button" onclick="chooseMode('Solo')">
-    SOLO
-</button>
+            SOLO
+            <span>INDIVIDUAL BATTLE</span>
+        </button>
 
-<button class="game-button" onclick="chooseMode('Squad')">
-    SQUAD
-</button>
-    </div>
-
-    <div id="tournamentList"></div>
-
-    
-
-    <button class="game-button" onclick="goHome()">
-        ← BACK TO HOME
-    </button>
-</div>
-
-<!-- RESULTS PLACEHOLDER -->
-
-<div id="resultsSection" style="display:none;">
-    <div class="main-content">
-        <h2>🏆 TOURNAMENT RESULTS</h2>
-        <p>CHAMPIONS WILL BE DISPLAYED HERE</p>
+        <button class="game-button" onclick="chooseMode('Squad')">
+            SQUAD
+            <span>TEAM BATTLE</span>
+        </button>
 
         <button class="game-button" onclick="goHome()">
             ← BACK TO HOME
         </button>
     </div>
-</div>
+</section>
+
+<!-- TOURNAMENT LISTING PAGE -->
+<section id="tournamentSection" class="page hidden">
+    <div class="main-content">
+        <h2 id="tournamentHeading">UPCOMING TOURNAMENTS</h2>
+        <p id="tournamentSubheading"></p>
+    </div>
+
+    <div id="tournamentList">
+        <p class="message">Select a game mode to view tournaments.</p>
+    </div>
+
+    <button class="game-button" onclick="backToModes()">
+        ← BACK
+    </button>
+</section>
+
+<!-- PLAYER REGISTRATION FORM PAGE -->
+<section id="playerFormSection" class="page hidden">
+    <div class="main-content">
+        <h2>PLAYER REGISTRATION</h2>
+        <p>ENTER YOUR DETAILS</p>
+    </div>
+
+    <div class="form-card">
+        <h3 id="selectedTournamentName" style="color:#ffad50;"></h3>
+        <p id="selectedTournamentDetails"></p>
+
+        <form id="playerForm">
+            <label for="playerName">Player Name</label>
+            <input id="playerName" type="text" placeholder="Enter your name" required>
+
+            <label for="playerUID">Free Fire UID</label>
+            <input id="playerUID" type="text" placeholder="Enter your game UID" required>
+
+            <label for="playerPhone">Mobile Number</label>
+            <input id="playerPhone" type="tel" placeholder="Enter mobile number" required>
+
+            <div id="squadFields" class="hidden">
+                <label for="teamName">Team Name</label>
+                <input id="teamName" type="text" placeholder="Enter team name">
+
+                <label for="teamMembers">Team Members' Names and UIDs</label>
+                <textarea id="teamMembers" placeholder="Enter other team members' details"></textarea>
+            </div>
+
+            <button class="card-button" type="submit">
+                SUBMIT REGISTRATION
+            </button>
+        </form>
+
+        <p id="formMessage" class="message"></p>
+    </div>
+
+    <button class="game-button" onclick="backToTournaments()">
+        ← BACK TO TOURNAMENTS
+    </button>
+</section>
+
+<!-- RESULTS PAGE -->
+<section id="resultsSection" class="page hidden">
+    <div class="main-content">
+        <h2>🏆 TOURNAMENT RESULTS</h2>
+        <p>CHECK OUT THE CHAMPIONS</p>
+    </div>
+
+    <button class="game-button" onclick="showResultsMode('Solo')">
+        SOLO RESULT
+        <span>INDIVIDUAL WINNERS</span>
+    </button>
+
+    <button class="game-button" onclick="showResultsMode('Squad')">
+        SQUAD RESULT
+        <span>TEAM WINNERS</span>
+    </button>
+
+    <div id="resultsList">
+        <p class="message">Select Solo Result or Squad Result.</p>
+    </div>
+
+    <button class="game-button" onclick="goHome()">
+        ← BACK TO HOME
+    </button>
+</section>
 
 <footer>
-    © 2026 Name | Tournament Arena
+    © 2026 PVMA | Tournament Arena
 </footer>
 
 <script>
+let selectedMode = "";
+let selectedTournament = null;
+
+const sections = [
+    "homeSection",
+    "registrationSection",
+    "tournamentSection",
+    "playerFormSection",
+    "resultsSection"
+];
+
 function hideAll() {
-    document.getElementById("homeSection").style.display = "none";
-    document.getElementById("registrationSection").style.display = "none";
-    document.getElementById("resultsSection").style.display = "none";
-}
-
-function showRegistration() {
-    hideAll();
-    document.getElementById("registrationSection").style.display = "block";
-}
-
-function showResults() {
-    hideAll();
-    document.getElementById("resultsSection").style.display = "block";
+    sections.forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+    });
 }
 
 function goHome() {
     hideAll();
-    document.getElementById("homeSection").style.display = "block";
+    document.getElementById("homeSection").classList.remove("hidden");
 }
+
+function showRegistration() {
+    hideAll();
+    document.getElementById("registrationSection").classList.remove("hidden");
+}
+
+function showResults() {
+    hideAll();
+    document.getElementById("resultsSection").classList.remove("hidden");
+    document.getElementById("resultsList").innerHTML =
+        '<p class="message">Select Solo Result or Squad Result.</p>';
+}
+
 function chooseMode(mode) {
-    window.selectedMode = mode;
+    selectedMode = mode;
+    hideAll();
+
+    document.getElementById("tournamentSection").classList.remove("hidden");
+    document.getElementById("tournamentHeading").textContent =
+        mode.toUpperCase() + " TOURNAMENTS";
+    document.getElementById("tournamentSubheading").textContent =
+        "SELECT A TOURNAMENT TO REGISTER";
 
     document.getElementById("tournamentList").innerHTML =
-        "<h3>" + mode + " Tournaments</h3><p>Loading tournaments...</p>";
+        '<p class="message">Loading tournaments...</p>';
 
-    window.loadTournaments();
+    if (typeof window.loadTournaments === "function") {
+        window.loadTournaments(mode);
+    } else {
+        document.getElementById("tournamentList").innerHTML =
+            '<p class="message">Tournament service is not available. Please try again.</p>';
+    }
+}
+
+function backToModes() {
+    hideAll();
+    document.getElementById("registrationSection").classList.remove("hidden");
+}
+
+function openPlayerForm(tournament) {
+    selectedTournament = tournament;
+    hideAll();
+
+    document.getElementById("playerFormSection").classList.remove("hidden");
+    document.getElementById("selectedTournamentName").textContent =
+        tournament.name || "Tournament";
+
+    document.getElementById("selectedTournamentDetails").textContent =
+        "Mode: " + selectedMode +
+        " | Date: " + (tournament.date || "Not specified") +
+        " | Time: " + (tournament.time || "Not specified") +
+        " | Entry Fee: ₹" + (tournament.entryFee ?? 0);
+
+    document.getElementById("squadFields").classList.toggle(
+        "hidden", selectedMode !== "Squad"
+    );
+
+    document.getElementById("formMessage").textContent = "";
+    document.getElementById("playerForm").reset();
+}
+
+function backToTournaments() {
+    hideAll();
+    document.getElementById("tournamentSection").classList.remove("hidden");
+}
+
+document.getElementById("playerForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+        "Frontend form test successful. Registration saving will be enabled later.";
+});
+
+function showResultsMode(mode) {
+    const list = document.getElementById("resultsList");
+    list.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.className = "message";
+    heading.textContent = mode.toUpperCase() + " RESULTS";
+    list.appendChild(heading);
+
+    const message = document.createElement("p");
+    message.className = "message";
+    message.textContent =
+        "No " + mode.toLowerCase() + " results have been published yet.";
+    list.appendChild(message);
 }
 </script>
 
+<!-- FIREBASE CONNECTION -->
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getFirestore,collection,getDocs} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-  const firebaseConfig = {
+import {
+    getFirestore,
+    collection,
+    getDocs
+} from
+"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
     apiKey: "AIzaSyBH6jFY_-F20pR4M8wg20Q--2WDdCM8Z3s",
     authDomain: "mvp-free-fire-tournament-55e74.firebaseapp.com",
     projectId: "mvp-free-fire-tournament-55e74",
     storageBucket: "mvp-free-fire-tournament-55e74.firebasestorage.app",
     messagingSenderId: "665678915422",
     appId: "1:665678915422:web:cb8acaf9fdf252d097d1cf"
-  };
+};
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);  async function loadTournaments() {
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function loadTournaments(mode) {
     const list = document.getElementById("tournamentList");
+
+    list.innerHTML = '<p class="message">Loading tournaments...</p>';
 
     try {
         const snapshot = await getDocs(collection(db, "tournaments"));
 
         list.innerHTML = "";
+        let count = 0;
 
-        snapshot.forEach((doc) => {
-            const tournament = doc.data();
+        snapshot.forEach((documentSnapshot) => {
+            const tournament = documentSnapshot.data();
 
-            if (tournament.category === window.selectedMode) {
-                const card = document.createElement("div");
+            if (tournament.category !== mode) return;
 
-                card.innerHTML =
-                    "<h3>" + tournament.name + "</h3>" +
-                    "<p>Date: " + tournament.date + "</p>" +
-                    "<p>Time: " + tournament.time + "</p>" +
-                    "<p>Entry Fee: ₹" + tournament.entryFee + "</p>";
+            count++;
 
-                list.appendChild(card);
-            }
+            const card = document.createElement("div");
+            card.className = "tournament-card";
+
+            const status = document.createElement("div");
+            status.className = "status";
+            status.textContent = "UPCOMING TOURNAMENT";
+
+            const name = document.createElement("h3");
+            name.textContent = tournament.name || "Unnamed Tournament";
+
+            const date = document.createElement("p");
+            date.textContent = "Date: " + (tournament.date || "Not specified");
+
+            const time = document.createElement("p");
+            time.textContent = "Time: " + (tournament.time || "Not specified");
+
+            const fee = document.createElement("p");
+            fee.textContent = "Entry Fee: ₹" + (tournament.entryFee ?? 0);
+
+            const button = document.createElement("button");
+            button.className = "card-button";
+            button.textContent = "REGISTER NOW";
+
+            button.addEventListener("click", () => {
+                window.openPlayerForm({
+                    ...tournament,
+                    id: documentSnapshot.id
+                });
+            });
+
+            card.append(status, name, date, time, fee, button);
+            list.appendChild(card);
         });
 
-        if (list.innerHTML === "") {
-            list.textContent = "No upcoming tournaments found.";
+        if (count === 0) {
+            list.innerHTML =
+                '<p class="message">No ' + mode +
+                ' tournaments are available right now.</p>';
         }
 
     } catch (error) {
-        console.error(error);
-        list.textContent = "Unable to load tournaments.";
+        console.error("Tournament loading error:", error);
+        list.innerHTML =
+            '<p class="message">Unable to load tournaments. Please try again.</p>';
     }
 }
-  window.loadTournaments = loadTournaments;
 
-  console.log("Firebase connected successfully!");
+window.loadTournaments = loadTournaments;
+window.openPlayerForm = (tournament) => {
+    document.getElementById("playerFormSection").classList.remove("hidden");
+    document.getElementById("tournamentSection").classList.add("hidden");
+
+    // Use the existing frontend navigation function.
+    const event = new CustomEvent("openTournamentForm", {
+        detail: tournament
+    });
+    document.dispatchEvent(event);
+};
+
+// Connect the form-opening action to the main page script.
+document.addEventListener("openTournamentForm", (event) => {
+    const tournament = event.detail;
+    document.getElementById("selectedTournamentName").textContent =
+        tournament.name || "Tournament";
+
+    document.getElementById("selectedTournamentDetails").textContent =
+        "Mode: " + tournament.category +
+        " | Date: " + (tournament.date || "Not specified") +
+        " | Time: " + (tournament.time || "Not specified") +
+        " | Entry Fee: ₹" + (tournament.entryFee ?? 0);
+
+    document.getElementById("squadFields").classList.toggle(
+        "hidden", tournament.category !== "Squad"
+    );
+
+    document.getElementById("formMessage").textContent = "";
+    document.getElementById("playerForm").reset();
+});
+
+console.log("Firebase connected successfully!");
 </script>
-
 
 </body>
 </html>
