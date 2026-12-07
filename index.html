@@ -284,7 +284,40 @@ function chooseMode(mode) {
   };
 
   const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+  const db = getFirestore(app);  async function loadTournaments() {
+    const list = document.getElementById("tournamentList");
+
+    try {
+        const snapshot = await getDocs(collection(db, "tournaments"));
+
+        list.innerHTML = "";
+
+        snapshot.forEach((doc) => {
+            const tournament = doc.data();
+
+            if (tournament.category === window.selectedMode) {
+                const card = document.createElement("div");
+
+                card.innerHTML =
+                    "<h3>" + tournament.name + "</h3>" +
+                    "<p>Date: " + tournament.date + "</p>" +
+                    "<p>Time: " + tournament.time + "</p>" +
+                    "<p>Entry Fee: ₹" + tournament.entryFee + "</p>";
+
+                list.appendChild(card);
+            }
+        });
+
+        if (list.innerHTML === "") {
+            list.textContent = "No upcoming tournaments found.";
+        }
+
+    } catch (error) {
+        console.error(error);
+        list.textContent = "Unable to load tournaments.";
+    }
+}
+  window.loadTournaments = loadTournaments;
 
   console.log("Firebase connected successfully!");
 </script>
