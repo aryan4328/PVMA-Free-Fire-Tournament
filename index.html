@@ -40,6 +40,10 @@ header p{color:#d2b8a0}
 .form-card input,.form-card select,.form-card textarea{display:block;width:100%;padding:13px;color:white;background:#18212b;border:1px solid #a9552c;border-radius:4px;font-size:15px}
 .form-card textarea{min-height:85px;resize:vertical}
 .form-card input::placeholder,.form-card textarea::placeholder{color:#a9a9a9}
+.qr-section{margin:22px 0 18px;padding:18px 12px;background:#18212b;border:1px solid #a9552c;border-radius:5px;text-align:center}
+.qr-section h4{color:#ffad50;margin:0 0 12px;font-size:17px}
+.qr-section img{display:block;width:100%;max-width:240px;height:auto;margin:0 auto;padding:8px;background:white;border-radius:5px}
+.qr-section p{color:#d0c6bd;font-size:13px;line-height:1.5;margin:12px 0 0}
 .message{text-align:center;color:#ffbd76;padding:12px;overflow-wrap:anywhere}
 .result-tournament{max-width:500px;margin:20px auto;background:rgba(12,17,24,.96);border:1px solid #a9552c;border-left:5px solid #ff872f;border-radius:5px;overflow:hidden}
 .result-tournament summary{padding:18px;color:#ffad50;font-size:18px;font-weight:bold;cursor:pointer}
@@ -124,6 +128,13 @@ footer{text-align:center;padding:18px;background:#111820;color:#a9a9a9;font-size
 <input id="teamName" type="text" minlength="2" maxlength="40" placeholder="Enter team name">
 <label for="teamMembers">Team Members' Names and UIDs</label>
 <textarea id="teamMembers" maxlength="500" placeholder="Enter other team members' details"></textarea>
+</div>
+
+<!-- QR CODE SECTION -->
+<div class="qr-section">
+<h4>QR CODE</h4>
+<img src="qr-code.png" alt="Tournament QR Code">
+<p>Scan the QR code using your payment or scanning app.</p>
 </div>
 
 <button class="card-button" id="submitButton" type="submit">SUBMIT REGISTRATION</button>
