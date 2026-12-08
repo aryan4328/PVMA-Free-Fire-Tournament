@@ -1,615 +1,273 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MVP - Free Fire Tournament</title>
-
+<meta name="theme-color" content="#080d16">
+<title>MVP | Free Fire Tournament</title>
 <style>
+:root{--bg:#080d16;--panel:#111b29;--panel2:#172435;--orange:#ff8a32;--gold:#ffc078;--muted:#c4cbd4;--line:#344356;--green:#29d391;--red:#ff6969}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:white;background:#080b10}
-header{text-align:center;padding:22px 10px;background:#111820;border-bottom:2px solid #ff7626}
-header h1{color:#ff9a36;font-size:34px;margin:5px;text-shadow:0 0 15px #ff6a00}
-header h2{margin:8px;letter-spacing:3px;font-size:18px}
-header p{color:#d2b8a0}
-.page{min-height:80vh;padding:30px 15px;background:linear-gradient(rgba(5,9,15,.75),rgba(5,9,15,.9)),url("battlefield.png");background-size:cover;background-position:center}
-.main-content{padding-top:25px;text-align:center}
-.main-content h2{color:#ffad50;font-size:27px;text-shadow:0 0 12px #ff6a00}
-.main-content p{color:#d2b8a0}
-.game-button{display:block;width:90%;max-width:340px;margin:22px auto;padding:17px 12px;color:white;background:linear-gradient(110deg,#222a32,#111820,#29201b);border:2px solid #d66a2b;border-left:6px solid #ff8a32;border-radius:5px;font-size:18px;font-weight:bold;letter-spacing:2px;cursor:pointer;box-shadow:0 0 10px #ff751c55}
-.game-button:hover{border-color:#ffc078;color:#ffbd75;box-shadow:0 0 18px #ff751c}
-.game-button span{display:block;font-size:11px;color:#ffb16b;margin-top:6px}
-.tournament-card,.form-card,.result-card{max-width:420px;margin:20px auto;padding:20px;background:rgba(12,17,24,.94);border:1px solid #a9552c;border-left:5px solid #ff872f;box-shadow:0 0 18px #ff681c30;border-radius:5px}
-.tournament-card h3,.result-card h3{color:#ffad50;font-size:21px;margin-top:5px}
-.tournament-card p,.result-card p{color:#d0c6bd;line-height:1.6}
-.slot-info{margin:14px 0;padding:12px;background:#18212b;border:1px solid #a9552c;border-radius:5px;color:#ffbd76;font-weight:bold;text-align:center}
-.slot-full{color:#ff6969;border-color:#b83c3c}
-.prize-distribution,.tournament-notice{margin:18px 0;padding:14px;background:#18212b;border:1px solid #a9552c;border-radius:5px;text-align:left}
-.prize-distribution h4,.tournament-notice h4{color:#ffad50;margin:0 0 12px;font-size:16px}
-.prize-item{display:flex;justify-content:space-between;gap:10px;padding:9px 0;color:#f0e0d0;border-bottom:1px solid #493020;font-size:14px}
-.prize-item:last-child{border-bottom:none}
-.prize-amount{color:#ffbd76;font-weight:bold;white-space:nowrap}
-.tournament-notice{border-left:4px solid #ff872f}
-.tournament-notice p{color:#d0c6bd;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.status{color:#ffbd76;font-size:11px;letter-spacing:2px}
-.card-button{width:100%;padding:14px;background:linear-gradient(90deg,#a9431c,#ff8b2d);border:1px solid #ffc078;color:white;font-weight:bold;font-size:15px;cursor:pointer}
-.card-button:disabled{opacity:.6;cursor:not-allowed;background:#555;border-color:#777}
-.card-button.full-button{background:#612525;border-color:#b83c3c;color:#ffaaaa}
-.form-card label{display:block;text-align:left;color:#ffbd76;margin:15px 0 7px}
-.form-card input,.form-card select,.form-card textarea{display:block;width:100%;padding:13px;color:white;background:#18212b;border:1px solid #a9552c;border-radius:4px;font-size:15px}
-.form-card textarea{min-height:85px;resize:vertical}
-.form-card input::placeholder,.form-card textarea::placeholder{color:#a9a9a9}
-.qr-section{margin:22px 0 18px;padding:18px 12px;background:#18212b;border:1px solid #a9552c;border-radius:5px;text-align:center}
-.qr-section h4{color:#ffad50;margin:0 0 12px;font-size:17px}
-.qr-section img{display:block;width:100%;max-width:240px;height:auto;margin:0 auto;padding:8px;background:white;border-radius:5px}
-.qr-section p{color:#d0c6bd;font-size:13px;line-height:1.5;margin:12px 0 0}
-.message{text-align:center;color:#ffbd76;padding:12px;overflow-wrap:anywhere}
-.result-tournament{max-width:500px;margin:20px auto;background:rgba(12,17,24,.96);border:1px solid #a9552c;border-left:5px solid #ff872f;border-radius:5px;overflow:hidden}
-.result-tournament summary{padding:18px;color:#ffad50;font-size:18px;font-weight:bold;cursor:pointer}
-.result-tournament summary span{display:block;color:#d0c6bd;font-size:12px;margin-top:7px}
-.winner-row{padding:14px;border-top:1px solid #493020;text-align:left}
-.winner-row h4{color:#ffbd76;margin:4px 0 10px}
-.winner-row p{color:#d0c6bd;margin:6px 0;overflow-wrap:anywhere}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#f7f8fb;background:radial-gradient(ellipse at top,#18283b 0,#080d16 55%);min-height:100vh}
+header{position:relative;text-align:center;padding:26px 14px 22px;background:linear-gradient(135deg,#101a29,#1b2530 65%,#302014);border-bottom:1px solid #9a542b;box-shadow:0 8px 30px #0008}
+.brand-mark{display:inline-grid;place-items:center;width:54px;height:54px;border:2px solid var(--orange);border-radius:16px;color:var(--gold);font-weight:900;font-size:25px;box-shadow:0 0 22px #ff8a3240;transform:rotate(-4deg)}
+header h1{margin:10px 0 2px;color:var(--gold);font-size:clamp(30px,8vw,42px);letter-spacing:4px;line-height:1}
+header h2{margin:8px 0;color:#fff;font-size:15px;letter-spacing:3px}
+header p{margin:8px 0 0;color:#b8c4d2;font-size:12px;letter-spacing:2px}
+.page{min-height:72vh;padding:24px 14px 42px}
+.main-content{max-width:760px;margin:0 auto 22px;text-align:center}
+.main-content h2{margin:10px 0;color:var(--gold);font-size:clamp(22px,6vw,30px);letter-spacing:1px}
+.main-content p{color:var(--muted);margin:8px 0}
+.home-hero{max-width:760px;margin:12px auto 25px;padding:30px 18px;border:1px solid #80502f;border-radius:20px;background:linear-gradient(145deg,#182638ee,#101722f5);box-shadow:0 16px 45px #0008;text-align:center}
+.hero-tag{display:inline-block;padding:7px 12px;border:1px solid #79502f;border-radius:99px;color:var(--gold);font-size:11px;letter-spacing:2px;background:#ff8a3214}
+.home-hero h2{font-size:clamp(29px,8vw,44px);line-height:1.1;margin:18px 0 10px;color:#fff}
+.home-hero h2 span{color:var(--gold)}
+.home-hero p{color:#c4cbd4;line-height:1.6;max-width:480px;margin:0 auto 22px}
+.hero-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-stat{padding:10px 15px;border-radius:12px;background:#0c1420;border:1px solid #344356;color:#dbe3ec;font-size:12px}
+.game-button{display:block;width:100%;max-width:380px;margin:13px auto;padding:16px 14px;color:white;background:linear-gradient(110deg,#a9431c,#ff8a32);border:1px solid #ffc078;border-radius:12px;font-size:16px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 22px #ff751c24;transition:transform .15s,filter .15s}
+.game-button:active,.card-button:active{transform:scale(.985)}
+.game-button.secondary{background:linear-gradient(110deg,#1b2b3d,#25394d);border-color:#53677d;box-shadow:none}
+.game-button span{display:block;font-size:11px;color:#ffe0c0;margin-top:5px;font-weight:500;letter-spacing:1px}
+.tournament-card,.form-card,.result-card{max-width:560px;margin:18px auto;padding:20px;background:linear-gradient(145deg,#121e2c,#0e1621);border:1px solid #59412f;border-left:5px solid var(--orange);box-shadow:0 12px 30px #0006;border-radius:16px}
+.tournament-card h3,.result-card h3{color:var(--gold);font-size:23px;margin:8px 0 16px}
+.tournament-card p,.result-card p{color:#d0d7df;line-height:1.6;margin:10px 0}
+.status{display:inline-block;padding:6px 10px;border-radius:99px;background:#ff8a3218;color:var(--gold);font-size:10px;letter-spacing:1.5px;font-weight:800}
+.slot-info{margin:16px 0;padding:13px;background:#19283a;border:1px solid #46586b;border-radius:11px;color:var(--gold);font-weight:800;text-align:center}
+.slot-full{color:#ffaaaa;border-color:#a94444;background:#351d25}
+.prize-distribution,.tournament-notice{margin:16px 0;padding:15px;background:#172536;border:1px solid #43556a;border-radius:12px;text-align:left}
+.prize-distribution h4,.tournament-notice h4{color:var(--gold);margin:0 0 10px;font-size:16px}
+.prize-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;color:#e8edf3;border-bottom:1px solid #354355;font-size:14px}
+.prize-item:last-child{border-bottom:0}
+.prize-amount{color:var(--gold);font-weight:900;white-space:nowrap}
+.tournament-notice{border-left:4px solid var(--orange)}
+.tournament-notice p{color:#d0d7df;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.card-button{width:100%;padding:15px;background:linear-gradient(90deg,#b84d20,#ff8a32);border:1px solid #ffc078;border-radius:10px;color:white;font-weight:900;font-size:15px;cursor:pointer}
+.card-button:disabled{opacity:.65;cursor:not-allowed;background:#444d58;border-color:#68717c}
+.card-button.full-button{background:#612525;border-color:#b83c3c;color:#ffb4b4}
+.form-card h3{margin-top:0}
+.form-card label{display:block;text-align:left;color:var(--gold);margin:15px 0 7px;font-size:13px;font-weight:700}
+.form-card input,.form-card select,.form-card textarea{display:block;width:100%;padding:14px;color:white;background:#0d1724;border:1px solid #46586b;border-radius:9px;font-size:15px;outline:none}
+.form-card input:focus,.form-card textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff8a3220}
+.form-card textarea{min-height:90px;resize:vertical}
+.form-card input::placeholder,.form-card textarea::placeholder{color:#8290a0}
+.payment-panel{margin:20px 0;padding:17px;text-align:center;background:#f7f8fa;color:#17202b;border-radius:14px}
+.payment-panel h4{margin:0 0 7px;color:#17202b;font-size:17px}
+.payment-panel p{color:#4b5563;font-size:13px;line-height:1.5}
+.payment-panel img{display:block;width:min(100%,260px);height:auto;margin:12px auto;border-radius:8px;border:1px solid #e1e5ea}
+.upi-id{display:inline-block;padding:8px 12px;background:#e9eef4;border-radius:8px;font-weight:800;color:#17202b;overflow-wrap:anywhere}
+.message{text-align:center;color:var(--gold);padding:12px;overflow-wrap:anywhere}
+.result-tournament{max-width:600px;margin:18px auto;background:#111d2b;border:1px solid #59412f;border-left:5px solid var(--orange);border-radius:14px;overflow:hidden}
+.result-tournament summary{padding:18px;color:var(--gold);font-size:17px;font-weight:800;cursor:pointer}
+.result-tournament summary span{display:block;color:#b9c4d0;font-size:12px;margin-top:6px}
+.winner-row{padding:14px;border-top:1px solid #344356;text-align:left}
+.winner-row h4{color:var(--gold);margin:4px 0 10px}
+.winner-row p{color:#d0d7df;margin:6px 0;overflow-wrap:anywhere}
 .no-results{color:#d0c6bd;text-align:center;padding:20px}
-footer{text-align:center;padding:18px;background:#111820;color:#a9a9a9;font-size:12px}
+footer{text-align:center;padding:22px 12px;background:#0d1520;border-top:1px solid #28384b;color:#8e9baa;font-size:12px}
 .hidden{display:none!important}
-@media(max-width:480px){header h1{font-size:29px}.main-content h2{font-size:23px}}
+@media(min-width:700px){.page{padding-top:36px}.home-hero{padding:48px 30px}.tournament-card,.form-card{padding:24px}}
 </style>
 </head>
-
 <body>
 <header>
+<div class="brand-mark">M</div>
 <h1>MVP</h1>
 <h2>FREE FIRE TOURNAMENT</h2>
-<p>⚔ COMPETE • PLAY • WIN ⚔</p>
+<p>⚔ COMPETE · PLAY · WIN ⚔</p>
 </header>
 
 <section id="homeSection" class="page">
-<div class="main-content">
-<h2>WELCOME, SOLDIER!</h2>
-<p>YOUR BATTLE STARTS HERE</p>
-<button class="game-button" onclick="showRegistration()">⚔ REGISTRATION<span>JOIN THE BATTLE</span></button>
-<button class="game-button" onclick="showResults()">🏆 RESULTS<span>VIEW THE CHAMPIONS</span></button>
+<div class="home-hero">
+<div class="hero-tag">THE BATTLE ARENA</div>
+<h2>READY TO <span>DOMINATE?</span></h2>
+<p>Join tournaments, challenge the best players and prove your skills. Your next victory starts here.</p>
+<button class="game-button" onclick="showRegistration()">⚔ FIND A TOURNAMENT<span>REGISTER AND JOIN THE BATTLE</span></button>
+<button class="game-button secondary" onclick="showResults()">🏆 VIEW RESULTS<span>MEET THE CHAMPIONS</span></button>
+<div class="hero-stats"><div class="hero-stat">🎮 SOLO · DUO · SQUAD</div><div class="hero-stat">🏆 REAL COMPETITION</div></div>
 </div>
 </section>
 
 <section id="registrationSection" class="page hidden">
-<div class="main-content">
-<h2>SELECT YOUR BATTLE</h2>
-<p>CHOOSE YOUR GAME MODE</p>
+<div class="main-content"><h2>CHOOSE YOUR BATTLE</h2><p>Select your game mode to explore available tournaments.</p></div>
 <button class="game-button" onclick="chooseMode('Solo')">SOLO<span>INDIVIDUAL BATTLE</span></button>
 <button class="game-button" onclick="chooseMode('Duo')">DUO<span>2 PLAYER TEAM BATTLE</span></button>
 <button class="game-button" onclick="chooseMode('Squad')">SQUAD<span>TEAM BATTLE</span></button>
-<button class="game-button" onclick="goHome()">← BACK TO HOME</button>
-</div>
+<button class="game-button secondary" onclick="goHome()">← BACK TO HOME</button>
 </section>
 
 <section id="tournamentSection" class="page hidden">
-<div class="main-content">
-<h2 id="tournamentHeading">UPCOMING TOURNAMENTS</h2>
-<p id="tournamentSubheading"></p>
-</div>
+<div class="main-content"><h2 id="tournamentHeading">UPCOMING TOURNAMENTS</h2><p id="tournamentSubheading"></p></div>
 <div id="tournamentList"><p class="message">Select a game mode to view tournaments.</p></div>
-<button class="game-button" onclick="backToModes()">← BACK</button>
+<button class="game-button secondary" onclick="backToModes()">← BACK</button>
 </section>
 
 <section id="playerFormSection" class="page hidden">
-<div class="main-content">
-<h2>PLAYER REGISTRATION</h2>
-<p>ENTER YOUR DETAILS</p>
-</div>
+<div class="main-content"><h2>PLAYER REGISTRATION</h2><p>Complete your details carefully to reserve your slot.</p></div>
 <div class="form-card">
-<h3 id="selectedTournamentName" style="color:#ffad50"></h3>
+<h3 id="selectedTournamentName" style="color:#ffbd76"></h3>
 <p id="selectedTournamentDetails"></p>
 <p id="formSlotInfo" class="slot-info"></p>
-
 <form id="playerForm">
-<label for="playerName">Player 1 Name</label>
-<input id="playerName" type="text" minlength="2" maxlength="40" placeholder="Enter Player 1 name" required>
-
-<label for="playerUID">Player 1 Free Fire UID</label>
-<input id="playerUID" type="text" maxlength="30" placeholder="Enter Player 1 game UID" required>
-
+<label for="playerName">Player 1 Name</label><input id="playerName" type="text" minlength="2" maxlength="40" placeholder="Enter Player 1 name" required>
+<label for="playerUID">Player 1 Free Fire UID</label><input id="playerUID" type="text" maxlength="30" placeholder="Enter Player 1 game UID" required>
 <div id="duoFields" class="hidden">
-<label for="player2Name">Player 2 Name</label>
-<input id="player2Name" type="text" minlength="2" maxlength="40" placeholder="Enter Player 2 name">
-<label for="player2UID">Player 2 Free Fire UID</label>
-<input id="player2UID" type="text" maxlength="30" placeholder="Enter Player 2 game UID">
-<label for="duoTeamName">Team Name (Optional)</label>
-<input id="duoTeamName" type="text" maxlength="40" placeholder="Enter team name (optional)">
+<label for="player2Name">Player 2 Name</label><input id="player2Name" type="text" minlength="2" maxlength="40" placeholder="Enter Player 2 name">
+<label for="player2UID">Player 2 Free Fire UID</label><input id="player2UID" type="text" maxlength="30" placeholder="Enter Player 2 game UID">
+<label for="duoTeamName">Team Name (Optional)</label><input id="duoTeamName" type="text" maxlength="40" placeholder="Enter team name (optional)">
 </div>
-
-<label for="playerPhone">Captain's Mobile Number</label>
-<input id="playerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" placeholder="Enter mobile number" required>
-
+<label for="playerPhone">Captain's Mobile Number</label><input id="playerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" placeholder="Enter mobile number" required>
 <div id="squadFields" class="hidden">
-<label for="teamName">Team Name</label>
-<input id="teamName" type="text" minlength="2" maxlength="40" placeholder="Enter team name">
-<label for="teamMembers">Team Members' Names and UIDs</label>
-<textarea id="teamMembers" maxlength="500" placeholder="Enter other team members' details"></textarea>
+<label for="teamName">Team Name</label><input id="teamName" type="text" minlength="2" maxlength="40" placeholder="Enter team name">
+<label for="teamMembers">Team Members' Names and UIDs</label><textarea id="teamMembers" maxlength="500" placeholder="Enter other team members' details"></textarea>
 </div>
-
-<!-- QR CODE SECTION -->
-<div class="qr-section">
-<h4>QR CODE</h4>
-<img src="qr-code.png" alt="Tournament QR Code">
-<p>Scan the QR code using your payment or scanning app.</p>
+<div class="payment-panel">
+<h4>💳 ENTRY FEE PAYMENT</h4>
+<p>Scan this UPI QR code to pay the tournament entry fee. Please verify the receiver name before paying.</p>
+<img src="payment-qr.png" alt="MVP tournament UPI payment QR code">
+<div class="upi-id">UPI: 9120274369@naviaxis</div>
+<p>Receiver: VIVEK SINGH</p>
+<p>Keep your payment confirmation for reference. Registration submission does not automatically verify payment.</p>
 </div>
-
 <button class="card-button" id="submitButton" type="submit">SUBMIT REGISTRATION</button>
 </form>
 <p id="formMessage" class="message" aria-live="polite"></p>
 </div>
-<button class="game-button" onclick="backToTournaments()">← BACK TO TOURNAMENTS</button>
+<button class="game-button secondary" onclick="backToTournaments()">← BACK TO TOURNAMENTS</button>
 </section>
 
 <section id="resultsSection" class="page hidden">
-<div class="main-content">
-<h2>🏆 TOURNAMENT RESULTS</h2>
-<p>CHECK OUT THE CHAMPIONS</p>
-</div>
-<button class="game-button" onclick="showResultsMode('Solo')">SOLO RESULT<span>INDIVIDUAL WINNERS</span></button>
-<button class="game-button" onclick="showResultsMode('Duo')">DUO RESULT<span>2 PLAYER TEAM WINNERS</span></button>
-<button class="game-button" onclick="showResultsMode('Squad')">SQUAD RESULT<span>TEAM WINNERS</span></button>
+<div class="main-content"><h2>🏆 TOURNAMENT RESULTS</h2><p>Celebrating the players who made it to the top.</p></div>
+<button class="game-button" onclick="showResultsMode('Solo')">SOLO RESULTS<span>INDIVIDUAL WINNERS</span></button>
+<button class="game-button" onclick="showResultsMode('Duo')">DUO RESULTS<span>2 PLAYER TEAM WINNERS</span></button>
+<button class="game-button" onclick="showResultsMode('Squad')">SQUAD RESULTS<span>TEAM WINNERS</span></button>
 <div id="resultsList"><p class="message">Select a result category.</p></div>
-<button class="game-button" onclick="goHome()">← BACK TO HOME</button>
+<button class="game-button secondary" onclick="goHome()">← BACK TO HOME</button>
 </section>
-
-<footer>© 2026 MVP | Free Fire Tournament Arena</footer>
+<footer>© 2026 MVP · Free Fire Tournament Arena</footer>
 
 <script>
 window.selectedMode="";
 window.selectedTournament=null;
-
 const sections=["homeSection","registrationSection","tournamentSection","playerFormSection","resultsSection"];
-
-function hideAll(){
-sections.forEach(id=>document.getElementById(id).classList.add("hidden"));
-}
-function goHome(){
-hideAll();
-document.getElementById("homeSection").classList.remove("hidden");
-}
-function showRegistration(){
-hideAll();
-document.getElementById("registrationSection").classList.remove("hidden");
-}
-function showResults(){
-hideAll();
-document.getElementById("resultsSection").classList.remove("hidden");
-document.getElementById("resultsList").innerHTML='<p class="message">Select a result category.</p>';
-}
-function chooseMode(mode){
-window.selectedMode=mode;
-hideAll();
-document.getElementById("tournamentSection").classList.remove("hidden");
-document.getElementById("tournamentHeading").textContent=mode.toUpperCase()+" TOURNAMENTS";
-document.getElementById("tournamentSubheading").textContent="SELECT A TOURNAMENT TO REGISTER";
-document.getElementById("tournamentList").innerHTML='<p class="message">Loading tournaments...</p>';
-if(window.loadTournaments) window.loadTournaments(mode);
-else document.getElementById("tournamentList").innerHTML='<p class="message">Tournament service is not available.</p>';
-}
-function backToModes(){
-hideAll();
-document.getElementById("registrationSection").classList.remove("hidden");
-}
+function hideAll(){sections.forEach(id=>document.getElementById(id).classList.add("hidden"))}
+function goHome(){hideAll();document.getElementById("homeSection").classList.remove("hidden")}
+function showRegistration(){hideAll();document.getElementById("registrationSection").classList.remove("hidden")}
+function showResults(){hideAll();document.getElementById("resultsSection").classList.remove("hidden");document.getElementById("resultsList").innerHTML='<p class="message">Select a result category.</p>'}
+function chooseMode(mode){window.selectedMode=mode;hideAll();document.getElementById("tournamentSection").classList.remove("hidden");document.getElementById("tournamentHeading").textContent=mode.toUpperCase()+" TOURNAMENTS";document.getElementById("tournamentSubheading").textContent="SELECT A TOURNAMENT TO REGISTER";document.getElementById("tournamentList").innerHTML='<p class="message">Loading tournaments...</p>';if(window.loadTournaments)window.loadTournaments(mode);else document.getElementById("tournamentList").innerHTML='<p class="message">Tournament service is not available.</p>'}
+function backToModes(){hideAll();document.getElementById("registrationSection").classList.remove("hidden")}
 function openPlayerForm(tournament){
-const registered=Number(tournament.registeredSlots??0);
-const maximum=Number(tournament.maxSlots??0);
-if(!Number.isInteger(registered)||!Number.isInteger(maximum)||maximum<=0){
-alert("This tournament has an invalid slot configuration. Contact the organizer.");
-return;
-}
-if(registered>=maximum){
-alert("Registration is full!");
-return;
-}
-window.selectedTournament=tournament;
-window.selectedMode=tournament.category||window.selectedMode;
-hideAll();
-document.getElementById("playerFormSection").classList.remove("hidden");
+const registered=Number(tournament.registeredSlots??0),maximum=Number(tournament.maxSlots??0);
+if(!Number.isInteger(registered)||!Number.isInteger(maximum)||registered<0||maximum<=0){alert("This tournament has an invalid slot configuration. Contact the organizer.");return}
+if(registered>=maximum){alert("Registration is full!");return}
+window.selectedTournament=tournament;window.selectedMode=tournament.category||window.selectedMode;hideAll();document.getElementById("playerFormSection").classList.remove("hidden");
 document.getElementById("selectedTournamentName").textContent=tournament.name||"Tournament";
-document.getElementById("selectedTournamentDetails").textContent=
-"Mode: "+window.selectedMode+" | Date: "+(tournament.date||"Not specified")+
-" | Time: "+(tournament.time||"Not specified")+" | Entry Fee: ₹"+(tournament.entryFee??0);
+document.getElementById("selectedTournamentDetails").textContent="Mode: "+window.selectedMode+" | Date: "+(tournament.date||"Not specified")+" | Time: "+(tournament.time||"Not specified")+" | Entry Fee: ₹"+(tournament.entryFee??0);
 document.getElementById("formSlotInfo").textContent=registered+" / "+maximum+" Slots Filled";
-const duo=window.selectedMode==="Duo";
-const squad=window.selectedMode==="Squad";
-document.getElementById("duoFields").classList.toggle("hidden",!duo);
-document.getElementById("squadFields").classList.toggle("hidden",!squad);
-document.getElementById("player2Name").required=duo;
-document.getElementById("player2UID").required=duo;
-document.getElementById("teamName").required=squad;
-document.getElementById("teamMembers").required=squad;
-document.getElementById("formMessage").textContent="";
-document.getElementById("playerForm").reset();
+const duo=window.selectedMode==="Duo",squad=window.selectedMode==="Squad";
+document.getElementById("duoFields").classList.toggle("hidden",!duo);document.getElementById("squadFields").classList.toggle("hidden",!squad);
+document.getElementById("player2Name").required=duo;document.getElementById("player2UID").required=duo;document.getElementById("teamName").required=squad;document.getElementById("teamMembers").required=squad;
+document.getElementById("formMessage").textContent="";document.getElementById("playerForm").reset()
 }
 window.openPlayerForm=openPlayerForm;
-
-function backToTournaments(){
-hideAll();
-document.getElementById("tournamentSection").classList.remove("hidden");
-}
-function showResultsMode(mode){
-const list=document.getElementById("resultsList");
-list.innerHTML='<p class="message">Loading '+mode+' results...</p>';
-if(window.loadResults) window.loadResults(mode);
-else list.innerHTML='<p class="message">Results service is not available.</p>';
-}
+function backToTournaments(){hideAll();document.getElementById("tournamentSection").classList.remove("hidden")}
+function showResultsMode(mode){const list=document.getElementById("resultsList");list.innerHTML='<p class="message">Loading '+mode+' results...</p>';if(window.loadResults)window.loadResults(mode);else list.innerHTML='<p class="message">Results service is not available.</p>'}
 </script>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import{getFirestore,collection,getDocs,doc,runTransaction,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const firebaseConfig={
-apiKey:"AIzaSyBH6jFY_-F20pR4M8wg20Q--2WDdCM8Z3s",
-authDomain:"mvp-free-fire-tournament-55e74.firebaseapp.com",
-projectId:"mvp-free-fire-tournament-55e74",
-storageBucket:"mvp-free-fire-tournament-55e74.firebasestorage.app",
-messagingSenderId:"665678915422",
-appId:"1:665678915422:web:cb8acaf9fdf252d097d1cf"
-};
-
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-
+const firebaseConfig={apiKey:"AIzaSyBH6jFY_-F20pR4M8wg20Q--2WDdCM8Z3s",authDomain:"mvp-free-fire-tournament-55e74.firebaseapp.com",projectId:"mvp-free-fire-tournament-55e74",storageBucket:"mvp-free-fire-tournament-55e74.firebasestorage.app",messagingSenderId:"665678915422",appId:"1:665678915422:web:cb8acaf9fdf252d097d1cf"};
+const app=initializeApp(firebaseConfig),db=getFirestore(app);
 async function loadTournaments(mode){
-const list=document.getElementById("tournamentList");
-list.innerHTML='<p class="message">Loading tournaments...</p>';
-
+const list=document.getElementById("tournamentList");list.innerHTML='<p class="message">Loading tournaments...</p>';
 try{
-const snapshot=await getDocs(collection(db,"tournaments"));
-list.innerHTML="";
-let count=0;
-
+const snapshot=await getDocs(collection(db,"tournaments"));list.innerHTML="";let count=0;
 snapshot.forEach(ds=>{
-const t=ds.data();
-if(String(t.category||"").trim().toLowerCase()!==mode.toLowerCase())return;
-count++;
-
-const registered=Number(t.registeredSlots??0);
-const maximum=Number(t.maxSlots??0);
-const valid=Number.isInteger(registered)&&Number.isInteger(maximum)&&registered>=0&&maximum>0;
-const full=valid&&registered>=maximum;
-
-const card=document.createElement("div");
-card.className="tournament-card";
-
-const status=document.createElement("div");
-status.className="status";
-status.textContent=full?"REGISTRATION CLOSED":"UPCOMING TOURNAMENT";
-
-const name=document.createElement("h3");
-name.textContent=t.name||"Unnamed Tournament";
-
-const date=document.createElement("p");
-date.textContent="Date: "+(t.date||"Not specified");
-
-const time=document.createElement("p");
-time.textContent="Time: "+(t.time||"Not specified");
-
-const fee=document.createElement("p");
-fee.textContent="Entry Fee: ₹"+(t.entryFee??0);
-
-const slots=document.createElement("div");
-slots.className="slot-info";
-slots.textContent=valid?registered+" / "+maximum+" Slots Filled":"Slot limit not configured";
-if(full||!valid)slots.classList.add("slot-full");
-
-const prizeBox=document.createElement("div");
-prizeBox.className="prize-distribution";
-const prizeTitle=document.createElement("h4");
-prizeTitle.textContent="🏆 PRIZE DISTRIBUTION";
-prizeBox.appendChild(prizeTitle);
-
-const ranks=["🥇 1st Place","🥈 2nd Place","🥉 3rd Place","🏅 4th Place","🏅 5th Place"];
-let hasPrize=false;
-for(let i=1;i<=5;i++){
-const amount=t["prize"+i];
-if(amount===undefined||amount===null||amount===""||!Number.isFinite(Number(amount))||Number(amount)<=0)continue;
-hasPrize=true;
-const item=document.createElement("div");
-item.className="prize-item";
-const rank=document.createElement("span");
-rank.textContent=ranks[i-1];
-const value=document.createElement("span");
-value.className="prize-amount";
-value.textContent="₹"+Number(amount).toLocaleString("en-IN");
-item.append(rank,value);
-prizeBox.appendChild(item);
-}
-
-const button=document.createElement("button");
-button.className="card-button";
-if(full){
-button.textContent="REGISTRATION FULL";
-button.disabled=true;
-button.classList.add("full-button");
-}else if(!valid){
-button.textContent="REGISTRATION UNAVAILABLE";
-button.disabled=true;
-}else{
-button.textContent="REGISTER NOW";
-button.addEventListener("click",()=>window.openPlayerForm({...t,id:ds.id}));
-}
-
-card.append(status,name,date,time,fee,slots);
-if(hasPrize)card.appendChild(prizeBox);
-
-const note=String(t.note||"").trim();
-if(note){
-const notice=document.createElement("div");
-notice.className="tournament-notice";
-const heading=document.createElement("h4");
-heading.textContent="📢 TOURNAMENT NOTICE";
-const content=document.createElement("p");
-content.textContent=note;
-notice.append(heading,content);
-card.appendChild(notice);
-}
-card.appendChild(button);
-list.appendChild(card);
+const t=ds.data();if(String(t.category||"").trim().toLowerCase()!==mode.toLowerCase())return;count++;
+const registered=Number(t.registeredSlots??0),maximum=Number(t.maxSlots??0),valid=Number.isInteger(registered)&&Number.isInteger(maximum)&&registered>=0&&maximum>0,full=valid&&registered>=maximum;
+const card=document.createElement("div");card.className="tournament-card";
+const status=document.createElement("div");status.className="status";status.textContent=full?"REGISTRATION CLOSED":"UPCOMING TOURNAMENT";
+const name=document.createElement("h3");name.textContent=t.name||"Unnamed Tournament";
+const date=document.createElement("p");date.textContent="📅 Date: "+(t.date||"Not specified");
+const time=document.createElement("p");time.textContent="🕒 Time: "+(t.time||"Not specified");
+const fee=document.createElement("p");fee.textContent="🎟 Entry Fee: ₹"+(t.entryFee??0);
+const slots=document.createElement("div");slots.className="slot-info";slots.textContent=valid?registered+" / "+maximum+" Slots Filled":"Slot limit not configured";if(full||!valid)slots.classList.add("slot-full");
+const prizeBox=document.createElement("div");prizeBox.className="prize-distribution";const prizeTitle=document.createElement("h4");prizeTitle.textContent="🏆 PRIZE DISTRIBUTION";prizeBox.appendChild(prizeTitle);
+const ranks=["🥇 1st Place","🥈 2nd Place","🥉 3rd Place","🏅 4th Place","🏅 5th Place"];let hasPrize=false;
+for(let i=1;i<=5;i++){const amount=t["prize"+i];if(amount===undefined||amount===null||amount===""||!Number.isFinite(Number(amount))||Number(amount)<=0)continue;hasPrize=true;const item=document.createElement("div");item.className="prize-item";const rank=document.createElement("span");rank.textContent=ranks[i-1];const value=document.createElement("span");value.className="prize-amount";value.textContent="₹"+Number(amount).toLocaleString("en-IN");item.append(rank,value);prizeBox.appendChild(item)}
+const button=document.createElement("button");button.className="card-button";
+if(full){button.textContent="REGISTRATION FULL";button.disabled=true;button.classList.add("full-button")}else if(!valid){button.textContent="REGISTRATION UNAVAILABLE";button.disabled=true}else{button.textContent="REGISTER NOW";button.addEventListener("click",()=>window.openPlayerForm({...t,id:ds.id}))}
+card.append(status,name,date,time,fee,slots);if(hasPrize)card.appendChild(prizeBox);
+const note=String(t.note||"").trim();if(note){const notice=document.createElement("div");notice.className="tournament-notice";const heading=document.createElement("h4");heading.textContent="📢 TOURNAMENT NOTICE";const content=document.createElement("p");content.textContent=note;notice.append(heading,content);card.appendChild(notice)}
+card.appendChild(button);list.appendChild(card)
 });
-
-if(count===0)list.innerHTML='<p class="message">No '+mode+' tournaments are available right now.</p>';
-
-}catch(error){
-console.error("Tournament loading error:",error);
-list.innerHTML='<p class="message">Unable to load tournaments. Please try again.</p>';
-}
+if(count===0)list.innerHTML='<p class="message">No '+mode+' tournaments are available right now.</p>'
+}catch(error){console.error("Tournament loading error:",error);list.innerHTML='<p class="message">Unable to load tournaments. Please try again.</p>'}
 }
 window.loadTournaments=loadTournaments;
-
 async function loadResults(mode){
-const list=document.getElementById("resultsList");
-list.innerHTML='<p class="message">Loading results...</p>';
-
+const list=document.getElementById("resultsList");list.innerHTML='<p class="message">Loading results...</p>';
 try{
-const snapshot=await getDocs(collection(db,"results"));
-const grouped={};
-
-snapshot.forEach(ds=>{
-const r=ds.data();
-if(String(r.category||"").trim().toLowerCase()!==mode.toLowerCase())return;
-const name=r.tournamentName||"Unnamed Tournament";
-if(!grouped[name])grouped[name]=[];
-grouped[name].push(r);
-});
-
-list.innerHTML="";
-const names=Object.keys(grouped);
-if(!names.length){
-list.innerHTML='<p class="no-results">No '+mode+' results have been published yet.</p>';
-return;
-}
-
+const snapshot=await getDocs(collection(db,"results")),grouped={};
+snapshot.forEach(ds=>{const r=ds.data();if(String(r.category||"").trim().toLowerCase()!==mode.toLowerCase())return;const name=r.tournamentName||"Unnamed Tournament";if(!grouped[name])grouped[name]=[];grouped[name].push(r)});
+list.innerHTML="";const names=Object.keys(grouped);if(!names.length){list.innerHTML='<p class="no-results">No '+mode+' results have been published yet.</p>';return}
 names.forEach(name=>{
-const winners=grouped[name].sort((a,b)=>Number(a.rank||99)-Number(b.rank||99));
-const details=document.createElement("details");
-details.className="result-tournament";
-const summary=document.createElement("summary");
-summary.textContent=name;
-
-const valid=winners.filter(w=>Number.isInteger(Number(w.rank))&&Number(w.rank)>=1&&Number(w.rank)<=5);
-const count=document.createElement("span");
-count.textContent=valid.length+" winner(s)";
-summary.appendChild(count);
-details.appendChild(summary);
-
+const winners=grouped[name].sort((a,b)=>Number(a.rank||99)-Number(b.rank||99)),details=document.createElement("details");details.className="result-tournament";
+const summary=document.createElement("summary");summary.textContent=name;const valid=winners.filter(w=>Number.isInteger(Number(w.rank))&&Number(w.rank)>=1&&Number(w.rank)<=5);
+const count=document.createElement("span");count.textContent=valid.length+" winner(s)";summary.appendChild(count);details.appendChild(summary);
 const medals={1:"🥇 1st Place",2:"🥈 2nd Place",3:"🥉 3rd Place",4:"🏅 4th Place",5:"🏅 5th Place"};
-
-winners.forEach(w=>{
-const rank=Number(w.rank);
-if(!Number.isInteger(rank)||rank<1||rank>5)return;
-const row=document.createElement("div");
-row.className="winner-row";
-const heading=document.createElement("h4");
-heading.textContent=medals[rank];
-row.appendChild(heading);
-
-function addLine(label,value){
-if(value===undefined||value===null||String(value).trim()==="")return;
-const p=document.createElement("p");
-p.textContent=label+": "+value;
-row.appendChild(p);
-}
-
-if(mode==="Solo"){
-addLine("Player",w.playerName);
-addLine("UID",w.playerUID);
-}
-if(mode==="Duo"){
-addLine("Team",w.teamName);
-addLine("Player 1",w.playerName);
-addLine("UID 1",w.playerUID);
-addLine("Player 2",w.player2Name);
-addLine("UID 2",w.player2UID);
-}
-if(mode==="Squad"){
-addLine("Team",w.teamName);
-addLine("Team Members",w.teamMembers);
-}
-addLine("Prize Won","₹"+(w.prize??0));
-details.appendChild(row);
-});
-list.appendChild(details);
-});
-
-}catch(error){
-console.error("Results loading error:",error);
-list.innerHTML='<p class="message">Unable to load results. Please try again.</p>';
-}
+winners.forEach(w=>{const rank=Number(w.rank);if(!Number.isInteger(rank)||rank<1||rank>5)return;const row=document.createElement("div");row.className="winner-row";const heading=document.createElement("h4");heading.textContent=medals[rank];row.appendChild(heading);
+function addLine(label,value){if(value===undefined||value===null||String(value).trim()==="")return;const p=document.createElement("p");p.textContent=label+": "+value;row.appendChild(p)}
+if(mode==="Solo"){addLine("Player",w.playerName);addLine("UID",w.playerUID)}
+if(mode==="Duo"){addLine("Team",w.teamName);addLine("Player 1",w.playerName);addLine("UID 1",w.playerUID);addLine("Player 2",w.player2Name);addLine("UID 2",w.player2UID)}
+if(mode==="Squad"){addLine("Team",w.teamName);addLine("Team Members",w.teamMembers)}
+addLine("Prize Won","₹"+(w.prize??0));details.appendChild(row)});
+list.appendChild(details)
+})
+}catch(error){console.error("Results loading error:",error);list.innerHTML='<p class="message">Unable to load results. Please try again.</p>'}
 }
 window.loadResults=loadResults;
 
-// REGISTRATION FORM
-const playerForm=document.getElementById("playerForm");
-const submitButton=document.getElementById("submitButton");
-const formMessage=document.getElementById("formMessage");
-
+const playerForm=document.getElementById("playerForm"),submitButton=document.getElementById("submitButton"),formMessage=document.getElementById("formMessage");
 playerForm.addEventListener("submit",async event=>{
-event.preventDefault();
-
-const tournament=window.selectedTournament;
-const category=window.selectedMode;
-if(!tournament||!tournament.id){
-formMessage.textContent="Please select a tournament first.";
-return;
-}
-
-const value=id=>document.getElementById(id).value.trim();
-const playerName=value("playerName");
-const playerUID=value("playerUID");
-const playerPhone=value("playerPhone");
-const player2Name=category==="Duo"?value("player2Name"):"";
-const player2UID=category==="Duo"?value("player2UID"):"";
-const teamName=category==="Squad"?value("teamName"):category==="Duo"?value("duoTeamName"):"";
-const teamMembers=category==="Squad"?value("teamMembers"):"";
-
-if(playerName.length<2||playerName.length>40){
-formMessage.textContent="Player 1 name must be between 2 and 40 characters.";return;
-}
-if(playerUID.length<1||playerUID.length>30){
-formMessage.textContent="Please enter a valid Player 1 UID.";return;
-}
-if(!/^[0-9]{10,15}$/.test(playerPhone)){
-formMessage.textContent="Enter a valid mobile number using 10 to 15 digits.";return;
-}
-if(category==="Duo"){
-if(player2Name.length<2||player2Name.length>40){
-formMessage.textContent="Player 2 name must be between 2 and 40 characters.";return;
-}
-if(player2UID.length<1||player2UID.length>30){
-formMessage.textContent="Please enter a valid Player 2 UID.";return;
-}
-if(teamName.length>0&&(teamName.length<2||teamName.length>40)){
-formMessage.textContent="Optional team name must be between 2 and 40 characters.";return;
-}
-}
-if(category==="Squad"){
-if(teamName.length<2||teamName.length>40){
-formMessage.textContent="Team name must be between 2 and 40 characters.";return;
-}
-if(teamMembers.length<1||teamMembers.length>500){
-formMessage.textContent="Enter team members' details (maximum 500 characters).";return;
-}
-}
-if(!["Solo","Duo","Squad"].includes(category)){
-formMessage.textContent="Invalid tournament category.";return;
-}
-
-submitButton.disabled=true;
-submitButton.textContent="SUBMITTING...";
-formMessage.textContent="Checking available slots...";
-
+event.preventDefault();const tournament=window.selectedTournament,category=window.selectedMode;
+if(!tournament||!tournament.id){formMessage.textContent="Please select a tournament first.";return}
+const value=id=>document.getElementById(id).value.trim(),playerName=value("playerName"),playerUID=value("playerUID"),playerPhone=value("playerPhone");
+const player2Name=category==="Duo"?value("player2Name"):"",player2UID=category==="Duo"?value("player2UID"):"";
+const teamName=category==="Squad"?value("teamName"):category==="Duo"?value("duoTeamName"):"",teamMembers=category==="Squad"?value("teamMembers"):"";
+if(playerName.length<2||playerName.length>40){formMessage.textContent="Player 1 name must be between 2 and 40 characters.";return}
+if(playerUID.length<1||playerUID.length>30){formMessage.textContent="Please enter a valid Player 1 UID.";return}
+if(!/^[0-9]{10,15}$/.test(playerPhone)){formMessage.textContent="Enter a valid mobile number using 10 to 15 digits.";return}
+if(category==="Duo"){if(player2Name.length<2||player2Name.length>40){formMessage.textContent="Player 2 name must be between 2 and 40 characters.";return}if(player2UID.length<1||player2UID.length>30){formMessage.textContent="Please enter a valid Player 2 UID.";return}if(teamName.length>0&&(teamName.length<2||teamName.length>40)){formMessage.textContent="Optional team name must be between 2 and 40 characters.";return}}
+if(category==="Squad"){if(teamName.length<2||teamName.length>40){formMessage.textContent="Team name must be between 2 and 40 characters.";return}if(teamMembers.length<1||teamMembers.length>500){formMessage.textContent="Enter team members' details (maximum 500 characters).";return}}
+if(!["Solo","Duo","Squad"].includes(category)){formMessage.textContent="Invalid tournament category.";return}
+submitButton.disabled=true;submitButton.textContent="SUBMITTING...";formMessage.textContent="Checking available slots...";
 try{
-const registrationRef=doc(collection(db,"registrations"));
-const tournamentRef=doc(db,"tournaments",tournament.id);
-
+const registrationRef=doc(collection(db,"registrations")),tournamentRef=doc(db,"tournaments",tournament.id);
 await runTransaction(db,async transaction=>{
-const tournamentSnapshot=await transaction.get(tournamentRef);
-if(!tournamentSnapshot.exists())throw new Error("TOURNAMENT_NOT_FOUND");
-
-const latest=tournamentSnapshot.data();
-const currentSlots=Number(latest.registeredSlots??0);
-const maximumSlots=Number(latest.maxSlots??0);
-
-if(
-!Number.isFinite(currentSlots)||
-!Number.isFinite(maximumSlots)||
-!Number.isInteger(currentSlots)||
-!Number.isInteger(maximumSlots)||
-currentSlots<0||
-maximumSlots<=0
-){
-throw new Error(
-"INVALID_SLOT_CONFIGURATION: registeredSlots="+
-String(latest.registeredSlots)+
-", maxSlots="+String(latest.maxSlots)
-);
-}
-
+const tournamentSnapshot=await transaction.get(tournamentRef);if(!tournamentSnapshot.exists())throw new Error("TOURNAMENT_NOT_FOUND");
+const latest=tournamentSnapshot.data(),currentSlots=Number(latest.registeredSlots??0),maximumSlots=Number(latest.maxSlots??0);
+if(!Number.isFinite(currentSlots)||!Number.isFinite(maximumSlots)||!Number.isInteger(currentSlots)||!Number.isInteger(maximumSlots)||currentSlots<0||maximumSlots<=0)throw new Error("INVALID_SLOT_CONFIGURATION: registeredSlots="+String(latest.registeredSlots)+", maxSlots="+String(latest.maxSlots));
 if(currentSlots>=maximumSlots)throw new Error("TOURNAMENT_FULL");
-
-if(String(latest.category||"").trim().toLowerCase()!==category.toLowerCase()){
-throw new Error("CATEGORY_MISMATCH");
-}
-
-const registrationData={
-playerName,
-playerUID,
-player2Name,
-player2UID,
-playerPhone,
-category,
-tournamentId:tournament.id,
-tournamentName:latest.name||"Tournament",
-teamName,
-teamMembers,
-status:"Pending",
-createdAt:serverTimestamp()
-};
-
-transaction.update(tournamentRef,{
-registeredSlots:currentSlots+1,
-lastRegistrationId:registrationRef.id
+if(String(latest.category||"").trim().toLowerCase()!==category.toLowerCase())throw new Error("CATEGORY_MISMATCH");
+const registrationData={playerName,playerUID,player2Name,player2UID,playerPhone,category,tournamentId:tournament.id,tournamentName:latest.name||"Tournament",teamName,teamMembers,status:"Pending",createdAt:serverTimestamp()};
+transaction.update(tournamentRef,{registeredSlots:currentSlots+1,lastRegistrationId:registrationRef.id});transaction.set(registrationRef,registrationData)
 });
-transaction.set(registrationRef,registrationData);
-});
-
-formMessage.textContent="Registration submitted successfully! Your status is Pending.";
-playerForm.reset();
-window.selectedTournament=null;
-
-setTimeout(()=>{
-if(!document.getElementById("playerFormSection").classList.contains("hidden")){
-backToTournaments();
-window.loadTournaments(category);
-}
-},1500);
-
+formMessage.textContent="Registration submitted successfully! Your status is Pending.";playerForm.reset();window.selectedTournament=null;
+setTimeout(()=>{if(!document.getElementById("playerFormSection").classList.contains("hidden")){backToTournaments();window.loadTournaments(category)}},1500)
 }catch(error){
-console.error("Registration error:",error);
-console.error("Error code:",error.code);
-console.error("Error message:",error.message);
-
-if(error.message==="TOURNAMENT_FULL"){
-formMessage.textContent="Sorry! This tournament is now full.";
-window.selectedTournament=null;
-setTimeout(()=>{
-backToTournaments();
-window.loadTournaments(category);
-},1800);
-
-}else if(error.message==="TOURNAMENT_NOT_FOUND"){
-formMessage.textContent="Tournament not found. Please select another tournament.";
-
-}else if(error.message.startsWith("INVALID_SLOT_CONFIGURATION")){
-formMessage.textContent=error.message;
-
-}else if(error.message==="CATEGORY_MISMATCH"){
-formMessage.textContent="Tournament category does not match. Contact the organizer.";
-
-}else if(error.code==="permission-denied"){
-formMessage.textContent="Firestore permission denied. Please check the published Firestore rules.";
-
-}else if(error.code==="unavailable"){
-formMessage.textContent="Network unavailable. Check your internet connection and try again.";
-
-}else{
-formMessage.textContent="Registration failed: "+(error.message||"Unknown error")+
-" | Code: "+(error.code||"not available");
-}
-
-}finally{
-submitButton.disabled=false;
-submitButton.textContent="SUBMIT REGISTRATION";
-}
+console.error("Registration error:",error);console.error("Error code:",error.code);console.error("Error message:",error.message);
+if(error.message==="TOURNAMENT_FULL"){formMessage.textContent="Sorry! This tournament is now full.";window.selectedTournament=null;setTimeout(()=>{backToTournaments();window.loadTournaments(category)},1800)}
+else if(error.message==="TOURNAMENT_NOT_FOUND")formMessage.textContent="Tournament not found. Please select another tournament.";
+else if(error.message.startsWith("INVALID_SLOT_CONFIGURATION"))formMessage.textContent=error.message;
+else if(error.message==="CATEGORY_MISMATCH")formMessage.textContent="Tournament category does not match. Contact the organizer.";
+else if(error.code==="permission-denied")formMessage.textContent="Firestore permission denied. Please check the published Firestore rules.";
+else if(error.code==="unavailable")formMessage.textContent="Network unavailable. Check your internet connection and try again.";
+else formMessage.textContent="Registration failed: "+(error.message||"Unknown error")+" | Code: "+(error.code||"not available")
+}finally{submitButton.disabled=false;submitButton.textContent="SUBMIT REGISTRATION"}
 });
-
-console.log("Firebase initialized.");
+console.log("Firebase initialized.")
 </script>
 </body>
 </html>
