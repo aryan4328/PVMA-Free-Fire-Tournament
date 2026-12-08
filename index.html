@@ -25,10 +25,17 @@ header p{margin:8px 0 0;color:#b8c4d2;font-size:12px;letter-spacing:2px}
 .home-hero p{color:#c4cbd4;line-height:1.6;max-width:480px;margin:0 auto 22px}
 .hero-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 .hero-stat{padding:10px 15px;border-radius:12px;background:#0c1420;border:1px solid #344356;color:#dbe3ec;font-size:12px}
-.game-button{display:block;width:100%;max-width:380px;margin:13px auto;padding:16px 14px;color:white;background:linear-gradient(110deg,#a9431c,#ff8a32);border:1px solid #ffc078;border-radius:12px;font-size:16px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 22px #ff751c24;transition:transform .15s,filter .15s}
-.game-button:active,.card-button:active{transform:scale(.985)}
-.game-button.secondary{background:linear-gradient(110deg,#1b2b3d,#25394d);border-color:#53677d;box-shadow:none}
-.game-button span{display:block;font-size:11px;color:#ffe0c0;margin-top:5px;font-weight:500;letter-spacing:1px}
+.game-button,.card-button{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;max-width:380px;margin:13px auto;padding:16px 15px;color:#fff;background:linear-gradient(135deg,#17283a 0%,#1d3044 55%,#172333 100%);border:1px solid #ff9a4a;border-radius:12px;font-size:15px;font-weight:800;letter-spacing:1.3px;cursor:pointer;box-shadow:0 0 0 1px #ff8a321c,0 8px 22px #0005,0 0 18px #ff8a321c;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.game-button::before,.card-button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff16 48%,transparent 72%);transform:translateX(-120%);transition:transform .55s ease}
+.game-button:hover,.card-button:hover:not(:disabled){transform:translateY(-2px);border-color:#ffd09b;box-shadow:0 8px 24px #0006,0 0 22px #ff8a3250}
+.game-button:hover::before,.card-button:hover:not(:disabled)::before{transform:translateX(120%)}
+.game-button:active,.card-button:active{transform:translateY(1px) scale(.99)}
+.game-button:focus-visible,.card-button:focus-visible{outline:3px solid #ffc078;outline-offset:3px}
+.game-button.secondary{background:linear-gradient(135deg,#101c2b,#1b2b3d);border-color:#60768e;box-shadow:0 6px 18px #0004}
+.game-button span{display:block;font-size:11px;color:#ffc58f;margin-top:6px;font-weight:600;letter-spacing:1.2px}
+.card-button{max-width:none;padding:15px;background:linear-gradient(110deg,#a94d20,#f0782b);border-color:#ffc078;border-radius:10px;font-size:14px;box-shadow:0 7px 20px #ff751c24}
+.card-button:disabled{opacity:.65;cursor:not-allowed;background:#444d58;border-color:#68717c;box-shadow:none}
+.card-button.full-button{background:#612525;border-color:#b83c3c;color:#ffb4b4}
 .tournament-card,.form-card,.result-card{max-width:560px;margin:18px auto;padding:20px;background:linear-gradient(145deg,#121e2c,#0e1621);border:1px solid #59412f;border-left:5px solid var(--orange);box-shadow:0 12px 30px #0006;border-radius:16px}
 .tournament-card h3,.result-card h3{color:var(--gold);font-size:23px;margin:8px 0 16px}
 .tournament-card p,.result-card p{color:#d0d7df;line-height:1.6;margin:10px 0}
@@ -42,9 +49,6 @@ header p{margin:8px 0 0;color:#b8c4d2;font-size:12px;letter-spacing:2px}
 .prize-amount{color:var(--gold);font-weight:900;white-space:nowrap}
 .tournament-notice{border-left:4px solid var(--orange)}
 .tournament-notice p{color:#d0d7df;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.card-button{width:100%;padding:15px;background:linear-gradient(90deg,#b84d20,#ff8a32);border:1px solid #ffc078;border-radius:10px;color:white;font-weight:900;font-size:15px;cursor:pointer}
-.card-button:disabled{opacity:.65;cursor:not-allowed;background:#444d58;border-color:#68717c}
-.card-button.full-button{background:#612525;border-color:#b83c3c;color:#ffb4b4}
 .form-card h3{margin-top:0}
 .form-card label{display:block;text-align:left;color:var(--gold);margin:15px 0 7px;font-size:13px;font-weight:700}
 .form-card input,.form-card select,.form-card textarea{display:block;width:100%;padding:14px;color:white;background:#0d1724;border:1px solid #46586b;border-radius:9px;font-size:15px;outline:none}
