@@ -116,6 +116,43 @@ header p { color: #d2b8a0; }
     line-height: 1.6;
 }
 
+/* PRIZE DISTRIBUTION DESIGN */
+.prize-distribution {
+    margin: 18px 0;
+    padding: 14px;
+    background: #18212b;
+    border: 1px solid #a9552c;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.prize-distribution h4 {
+    color: #ffad50;
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.prize-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    color: #f0e0d0;
+    border-bottom: 1px solid #493020;
+    font-size: 14px;
+}
+
+.prize-item:last-child {
+    border-bottom: none;
+}
+
+.prize-amount {
+    color: #ffbd76;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
 .status {
     color: #ffbd76;
     font-size: 11px;
@@ -582,6 +619,54 @@ async function loadTournaments(mode) {
             const fee = document.createElement("p");
             fee.textContent = "Entry Fee: ₹" + (tournament.entryFee ?? 0);
 
+            // PRIZE DISTRIBUTION
+            const prizeBox = document.createElement("div");
+            prizeBox.className = "prize-distribution";
+
+            const prizeTitle = document.createElement("h4");
+            prizeTitle.textContent = "🏆 PRIZE DISTRIBUTION";
+            prizeBox.appendChild(prizeTitle);
+
+            const prizeRanks = [
+                "🥇 1st Place",
+                "🥈 2nd Place",
+                "🥉 3rd Place",
+                "🏅 4th Place",
+                "🏅 5th Place"
+            ];
+
+            let hasPrize = false;
+
+            for (let i = 1; i <= 5; i++) {
+                const amount = tournament["prize" + i];
+
+                // Skip prizes that are not entered or are zero
+                if (
+                    amount === undefined ||
+                    amount === null ||
+                    amount === "" ||
+                    !Number.isFinite(Number(amount)) ||
+                    Number(amount) <= 0
+                ) {
+                    continue;
+                }
+
+                hasPrize = true;
+
+                const item = document.createElement("div");
+                item.className = "prize-item";
+
+                const rank = document.createElement("span");
+                rank.textContent = prizeRanks[i - 1];
+
+                const prize = document.createElement("span");
+                prize.className = "prize-amount";
+                prize.textContent = "₹" + Number(amount).toLocaleString("en-IN");
+
+                item.append(rank, prize);
+                prizeBox.appendChild(item);
+            }
+
             const button = document.createElement("button");
             button.className = "card-button";
             button.textContent = "REGISTER NOW";
@@ -593,7 +678,12 @@ async function loadTournaments(mode) {
                 });
             });
 
-            card.append(status, name, date, time, fee, button);
+            if (hasPrize) {
+                card.append(status, name, date, time, fee, prizeBox, button);
+            } else {
+                card.append(status, name, date, time, fee, button);
+            }
+
             list.appendChild(card);
         });
 
@@ -669,8 +759,13 @@ async function loadResults(mode) {
             const summary = document.createElement("summary");
             summary.textContent = tournamentName;
 
+            const validWinners = winners.filter((winner) => {
+                const rank = Number(winner.rank);
+                return Number.isInteger(rank) && rank >= 1 && rank <= 5;
+            });
+
             const count = document.createElement("span");
-            count.textContent = winners.length + " winner(s)";
+            count.textContent = validWinners.length + " winner(s)";
 
             summary.appendChild(count);
             details.appendChild(summary);
