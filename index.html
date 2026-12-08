@@ -174,6 +174,54 @@ header p { color: #d2b8a0; }
     padding: 12px;
 }
 
+.result-tournament {
+    max-width: 500px;
+    margin: 20px auto;
+    background: rgba(12,17,24,.96);
+    border: 1px solid #a9552c;
+    border-left: 5px solid #ff872f;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.result-tournament summary {
+    padding: 18px;
+    color: #ffad50;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.result-tournament summary span {
+    display: block;
+    color: #d0c6bd;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.winner-row {
+    padding: 14px;
+    border-top: 1px solid #493020;
+    text-align: left;
+}
+
+.winner-row h4 {
+    color: #ffbd76;
+    margin: 4px 0 10px;
+}
+
+.winner-row p {
+    color: #d0c6bd;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.no-results {
+    color: #d0c6bd;
+    text-align: center;
+    padding: 20px;
+}
+
 footer {
     text-align: center;
     padding: 18px;
@@ -454,18 +502,16 @@ function backToTournaments() {
 
 function showResultsMode(mode) {
     const list = document.getElementById("resultsList");
-    list.innerHTML = "";
 
-    const heading = document.createElement("h3");
-    heading.className = "message";
-    heading.textContent = mode.toUpperCase() + " RESULTS";
-    list.appendChild(heading);
+    list.innerHTML =
+        '<p class="message">Loading ' + mode + ' results...</p>';
 
-    const message = document.createElement("p");
-    message.className = "message";
-    message.textContent =
-        "No " + mode.toLowerCase() + " results have been published yet.";
-    list.appendChild(message);
+    if (typeof window.loadResults === "function") {
+        window.loadResults(mode);
+    } else {
+        list.innerHTML =
+            '<p class="message">Results service is not available. Please try again.</p>';
+    }
 }
 </script>
 
@@ -494,6 +540,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// LOAD TOURNAMENTS
 async function loadTournaments(mode) {
     const list = document.getElementById("tournamentList");
 
@@ -508,7 +555,6 @@ async function loadTournaments(mode) {
         snapshot.forEach((documentSnapshot) => {
             const tournament = documentSnapshot.data();
 
-            // UPDATED CATEGORY MATCHING
             const category = String(tournament.category || "")
                 .trim()
                 .toLowerCase();
@@ -566,6 +612,138 @@ async function loadTournaments(mode) {
 
 window.loadTournaments = loadTournaments;
 
+// LOAD TOURNAMENT RESULTS
+async function loadResults(mode) {
+    const list = document.getElementById("resultsList");
+
+    list.innerHTML =
+        '<p class="message">Loading results...</p>';
+
+    try {
+        const snapshot = await getDocs(collection(db, "results"));
+
+        const grouped = {};
+
+        snapshot.forEach((docSnap) => {
+            const result = docSnap.data();
+
+            const category = String(result.category || "")
+                .trim()
+                .toLowerCase();
+
+            if (category !== mode.trim().toLowerCase()) return;
+
+            const tournamentName =
+                result.tournamentName || "Unnamed Tournament";
+
+            const key = tournamentName;
+
+            if (!grouped[key]) {
+                grouped[key] = [];
+            }
+
+            grouped[key].push(result);
+        });
+
+        list.innerHTML = "";
+
+        const tournaments = Object.keys(grouped);
+
+        if (tournaments.length === 0) {
+            list.innerHTML =
+                '<p class="no-results">No ' + mode +
+                ' results have been published yet.</p>';
+            return;
+        }
+
+        tournaments.forEach((tournamentName) => {
+            const winners = grouped[tournamentName];
+
+            winners.sort((a, b) =>
+                Number(a.rank || 99) - Number(b.rank || 99)
+            );
+
+            const details = document.createElement("details");
+            details.className = "result-tournament";
+
+            const summary = document.createElement("summary");
+            summary.textContent = tournamentName;
+
+            const count = document.createElement("span");
+            count.textContent = winners.length + " winner(s)";
+
+            summary.appendChild(count);
+            details.appendChild(summary);
+
+            winners.forEach((winner) => {
+                const rank = Number(winner.rank);
+
+                if (!Number.isInteger(rank) || rank < 1 || rank > 5) {
+                    return;
+                }
+
+                const medals = {
+                    1: "🥇 1st Place",
+                    2: "🥈 2nd Place",
+                    3: "🥉 3rd Place",
+                    4: "🏅 4th Place",
+                    5: "🏅 5th Place"
+                };
+
+                const row = document.createElement("div");
+                row.className = "winner-row";
+
+                const heading = document.createElement("h4");
+                heading.textContent = medals[rank];
+
+                row.appendChild(heading);
+
+                function addLine(label, value) {
+                    if (value === undefined || value === null ||
+                        String(value).trim() === "") return;
+
+                    const p = document.createElement("p");
+                    p.textContent = label + ": " + value;
+                    row.appendChild(p);
+                }
+
+                if (mode === "Solo") {
+                    addLine("Player", winner.playerName);
+                    addLine("UID", winner.playerUID);
+                }
+
+                if (mode === "Duo") {
+                    addLine("Team", winner.teamName);
+                    addLine("Player 1", winner.playerName);
+                    addLine("UID 1", winner.playerUID);
+                    addLine("Player 2", winner.player2Name);
+                    addLine("UID 2", winner.player2UID);
+                }
+
+                if (mode === "Squad") {
+                    addLine("Team", winner.teamName);
+                    addLine("Team Members", winner.teamMembers);
+                }
+
+                addLine("Prize Won", "₹" + (winner.prize ?? 0));
+
+                details.appendChild(row);
+            });
+
+            list.appendChild(details);
+        });
+
+    } catch (error) {
+        console.error("Results loading error:", error);
+
+        list.innerHTML =
+            '<p class="message">Unable to load results. Please try again.</p>';
+    }
+}
+
+window.loadResults = loadResults;
+
+// PLAYER REGISTRATION
 const playerForm = document.getElementById("playerForm");
 const submitButton = document.getElementById("submitButton");
 const formMessage = document.getElementById("formMessage");
