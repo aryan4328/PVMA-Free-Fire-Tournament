@@ -168,6 +168,31 @@ header p { color: #d2b8a0; }
     white-space: nowrap;
 }
 
+/* TOURNAMENT NOTICE */
+.tournament-notice {
+    margin: 18px 0;
+    padding: 14px;
+    background: #18212b;
+    border: 1px solid #a9552c;
+    border-left: 4px solid #ff872f;
+    border-radius: 5px;
+    text-align: left;
+}
+
+.tournament-notice h4 {
+    color: #ffad50;
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.tournament-notice p {
+    color: #d0c6bd;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .status {
     color: #ffbd76;
     font-size: 11px;
@@ -759,6 +784,24 @@ async function loadTournaments(mode) {
 
             if (hasPrize) {
                 card.appendChild(prizeBox);
+            }
+
+            // TOURNAMENT NOTICE
+            // Reads the optional "note" field from Firestore.
+            const noteText = String(tournament.note || "").trim();
+
+            if (noteText) {
+                const noticeBox = document.createElement("div");
+                noticeBox.className = "tournament-notice";
+
+                const noticeTitle = document.createElement("h4");
+                noticeTitle.textContent = "📢 TOURNAMENT NOTICE";
+
+                const noticeContent = document.createElement("p");
+                noticeContent.textContent = noteText;
+
+                noticeBox.append(noticeTitle, noticeContent);
+                card.appendChild(noticeBox);
             }
 
             card.appendChild(button);
