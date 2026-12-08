@@ -116,7 +116,24 @@ header p { color: #d2b8a0; }
     line-height: 1.6;
 }
 
-/* PRIZE DISTRIBUTION DESIGN */
+/* SLOT COUNTER */
+.slot-info {
+    margin: 14px 0;
+    padding: 12px;
+    background: #18212b;
+    border: 1px solid #a9552c;
+    border-radius: 5px;
+    color: #ffbd76;
+    font-weight: bold;
+    text-align: center;
+}
+
+.slot-full {
+    color: #ff6969;
+    border-color: #b83c3c;
+}
+
+/* PRIZE DISTRIBUTION */
 .prize-distribution {
     margin: 18px 0;
     padding: 14px;
@@ -143,9 +160,7 @@ header p { color: #d2b8a0; }
     font-size: 14px;
 }
 
-.prize-item:last-child {
-    border-bottom: none;
-}
+.prize-item:last-child { border-bottom: none; }
 
 .prize-amount {
     color: #ffbd76;
@@ -172,6 +187,15 @@ header p { color: #d2b8a0; }
 
 .card-button:disabled {
     opacity: 0.6;
+    cursor: not-allowed;
+    background: #555;
+    border-color: #777;
+}
+
+.card-button.full-button {
+    background: #612525;
+    border-color: #b83c3c;
+    color: #ffaaaa;
     cursor: not-allowed;
 }
 
@@ -351,6 +375,7 @@ footer {
     <div class="form-card">
         <h3 id="selectedTournamentName" style="color:#ffad50;"></h3>
         <p id="selectedTournamentDetails"></p>
+        <p id="formSlotInfo" class="slot-info"></p>
 
         <form id="playerForm">
 
@@ -500,6 +525,11 @@ function backToModes() {
 }
 
 function openPlayerForm(tournament) {
+    if (Number(tournament.registeredSlots || 0) >= Number(tournament.maxSlots || 0)) {
+        alert("Registration is full!");
+        return;
+    }
+
     window.selectedTournament = tournament;
     window.selectedMode = tournament.category || window.selectedMode;
 
@@ -514,6 +544,12 @@ function openPlayerForm(tournament) {
         " | Date: " + (tournament.date || "Not specified") +
         " | Time: " + (tournament.time || "Not specified") +
         " | Entry Fee: ₹" + (tournament.entryFee ?? 0);
+
+    const registered = Number(tournament.registeredSlots || 0);
+    const maximum = Number(tournament.maxSlots || 0);
+
+    document.getElementById("formSlotInfo").textContent =
+        registered + " / " + maximum + " Slots Filled";
 
     const isSquad = window.selectedMode === "Squad";
     const isDuo = window.selectedMode === "Duo";
@@ -560,7 +596,8 @@ import {
     getFirestore,
     collection,
     getDocs,
-    addDoc,
+    doc,
+    runTransaction,
     serverTimestamp
 } from
 "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -603,9 +640,22 @@ async function loadTournaments(mode) {
             const card = document.createElement("div");
             card.className = "tournament-card";
 
+            const registered = Number(tournament.registeredSlots ?? 0);
+            const maximum = Number(tournament.maxSlots ?? 0);
+
+            const hasValidLimit =
+                Number.isInteger(registered) &&
+                Number.isInteger(maximum) &&
+                registered >= 0 &&
+                maximum > 0;
+
+            const isFull = hasValidLimit && registered >= maximum;
+
             const status = document.createElement("div");
             status.className = "status";
-            status.textContent = "UPCOMING TOURNAMENT";
+            status.textContent = isFull
+                ? "REGISTRATION CLOSED"
+                : "UPCOMING TOURNAMENT";
 
             const name = document.createElement("h3");
             name.textContent = tournament.name || "Unnamed Tournament";
@@ -618,6 +668,23 @@ async function loadTournaments(mode) {
 
             const fee = document.createElement("p");
             fee.textContent = "Entry Fee: ₹" + (tournament.entryFee ?? 0);
+
+            // SLOT INFORMATION
+            const slotInfo = document.createElement("div");
+            slotInfo.className = "slot-info";
+
+            if (hasValidLimit) {
+                slotInfo.textContent =
+                    registered + " / " + maximum + " Slots Filled";
+            } else {
+                slotInfo.textContent =
+                    "Slot limit not configured";
+                slotInfo.classList.add("slot-full");
+            }
+
+            if (isFull || !hasValidLimit) {
+                slotInfo.classList.add("slot-full");
+            }
 
             // PRIZE DISTRIBUTION
             const prizeBox = document.createElement("div");
@@ -640,7 +707,6 @@ async function loadTournaments(mode) {
             for (let i = 1; i <= 5; i++) {
                 const amount = tournament["prize" + i];
 
-                // Skip prizes that are not entered or are zero
                 if (
                     amount === undefined ||
                     amount === null ||
@@ -667,23 +733,35 @@ async function loadTournaments(mode) {
                 prizeBox.appendChild(item);
             }
 
+            // REGISTER BUTTON
             const button = document.createElement("button");
             button.className = "card-button";
-            button.textContent = "REGISTER NOW";
 
-            button.addEventListener("click", () => {
-                window.openPlayerForm({
-                    ...tournament,
-                    id: documentSnapshot.id
-                });
-            });
-
-            if (hasPrize) {
-                card.append(status, name, date, time, fee, prizeBox, button);
+            if (isFull) {
+                button.textContent = "REGISTRATION FULL";
+                button.disabled = true;
+                button.classList.add("full-button");
+            } else if (!hasValidLimit) {
+                button.textContent = "REGISTRATION UNAVAILABLE";
+                button.disabled = true;
             } else {
-                card.append(status, name, date, time, fee, button);
+                button.textContent = "REGISTER NOW";
+
+                button.addEventListener("click", () => {
+                    window.openPlayerForm({
+                        ...tournament,
+                        id: documentSnapshot.id
+                    });
+                });
             }
 
+            card.append(status, name, date, time, fee, slotInfo);
+
+            if (hasPrize) {
+                card.appendChild(prizeBox);
+            }
+
+            card.appendChild(button);
             list.appendChild(card);
         });
 
@@ -838,7 +916,7 @@ async function loadResults(mode) {
 
 window.loadResults = loadResults;
 
-// PLAYER REGISTRATION
+// PLAYER REGISTRATION WITH ATOMIC SLOT UPDATE
 const playerForm = document.getElementById("playerForm");
 const submitButton = document.getElementById("submitButton");
 const formMessage = document.getElementById("formMessage");
@@ -931,22 +1009,62 @@ playerForm.addEventListener("submit", async (event) => {
 
     submitButton.disabled = true;
     submitButton.textContent = "SUBMITTING...";
-    formMessage.textContent = "Submitting your registration...";
+    formMessage.textContent = "Checking available slots...";
 
     try {
-        await addDoc(collection(db, "registrations"), {
-            playerName,
-            playerUID,
-            player2Name,
-            player2UID,
-            playerPhone,
-            category,
-            tournamentId: tournament.id,
-            tournamentName: tournament.name || "Tournament",
-            teamName,
-            teamMembers,
-            status: "Pending",
-            createdAt: serverTimestamp()
+        // Generate a registration document ID before the transaction.
+        const registrationRef = doc(collection(db, "registrations"));
+        const tournamentRef = doc(db, "tournaments", tournament.id);
+
+        await runTransaction(db, async (transaction) => {
+            // Read the latest tournament data inside the transaction.
+            const tournamentSnapshot = await transaction.get(tournamentRef);
+
+            if (!tournamentSnapshot.exists()) {
+                throw new Error("TOURNAMENT_NOT_FOUND");
+            }
+
+            const latestTournament = tournamentSnapshot.data();
+
+            const currentSlots = Number(latestTournament.registeredSlots);
+            const maximumSlots = Number(latestTournament.maxSlots);
+
+            if (
+                !Number.isInteger(currentSlots) ||
+                !Number.isInteger(maximumSlots) ||
+                currentSlots < 0 ||
+                maximumSlots <= 0
+            ) {
+                throw new Error("INVALID_SLOT_CONFIGURATION");
+            }
+
+            if (currentSlots >= maximumSlots) {
+                throw new Error("TOURNAMENT_FULL");
+            }
+
+            // Prepare the registration record.
+            const registrationData = {
+                playerName,
+                playerUID,
+                player2Name,
+                player2UID,
+                playerPhone,
+                category,
+                tournamentId: tournament.id,
+                tournamentName: latestTournament.name || "Tournament",
+                teamName,
+                teamMembers,
+                status: "Pending",
+                createdAt: serverTimestamp()
+            };
+
+            // Increment the counter and create registration atomically.
+            transaction.update(tournamentRef, {
+                registeredSlots: currentSlots + 1,
+                lastRegistrationId: registrationRef.id
+            });
+
+            transaction.set(registrationRef, registrationData);
         });
 
         formMessage.textContent =
@@ -954,10 +1072,43 @@ playerForm.addEventListener("submit", async (event) => {
 
         playerForm.reset();
 
+        // Refresh tournament list so the latest slot count is visible.
+        window.selectedTournament = null;
+
+        setTimeout(() => {
+            if (!document.getElementById("playerFormSection").classList.contains("hidden")) {
+                backToTournaments();
+                window.loadTournaments(category);
+            }
+        }, 1500);
+
     } catch (error) {
         console.error("Registration error:", error);
-        formMessage.textContent =
-            "Registration failed. Please check your internet connection and try again.";
+
+        if (error.message === "TOURNAMENT_FULL") {
+            formMessage.textContent =
+                "Sorry! This tournament is now full. No more registrations are accepted.";
+
+            window.selectedTournament = null;
+
+            setTimeout(() => {
+                backToTournaments();
+                window.loadTournaments(category);
+            }, 1800);
+
+        } else if (error.message === "TOURNAMENT_NOT_FOUND") {
+            formMessage.textContent =
+                "This tournament could not be found. Please select another tournament.";
+
+        } else if (error.message === "INVALID_SLOT_CONFIGURATION") {
+            formMessage.textContent =
+                "This tournament's slot settings are incorrect. Please contact the organizer.";
+
+        } else {
+            formMessage.textContent =
+                "Registration failed. Please try again. If the problem continues, contact the organizer.";
+        }
+
     } finally {
         submitButton.disabled = false;
         submitButton.textContent = "SUBMIT REGISTRATION";
