@@ -8,46 +8,41 @@
 <title>MVP~ESPORTS | Free Fire Tournament</title>
 
 <style>
-:root{--bg:#080d16;--panel:#111b29;--panel2:#172435;--orange:#ff8a32;--gold:#ffc078;--muted:#c4cbd4;--line:#344356;--green:#29d391;--red:#ff6969}
+:root{--bg:#080d16;--panel:#111b29;--orange:#ff8a32;--gold:#ffc078;--muted:#c4cbd4;--line:#344356}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#f7f8fb;background:radial-gradient(ellipse at top,#18283b 0,#080d16 55%);min-height:100vh}
-header{position:relative;text-align:center;padding:26px 14px 22px;background:linear-gradient(135deg,#101a29,#1b2530 65%,#302014);border-bottom:1px solid #9a542b;box-shadow:0 8px 30px #0008}
-header h1{margin:10px 0 2px;color:var(--gold);font-size:clamp(30px,8vw,42px);letter-spacing:4px;line-height:1}
+body{margin:0;font-family:system-ui,Arial,sans-serif;color:#f7f8fb;background:radial-gradient(ellipse at top,#18283b 0,#080d16 55%);min-height:100vh}
+header{text-align:center;padding:26px 14px 22px;background:linear-gradient(135deg,#101a29,#1b2530 65%,#302014);border-bottom:1px solid #9a542b;box-shadow:0 8px 30px #0008}
+header h1{margin:10px 0 2px;color:var(--gold);font-size:clamp(30px,8vw,42px);letter-spacing:4px}
 header h2{margin:8px 0;color:#fff;font-size:15px;letter-spacing:3px}
 header p{margin:8px 0 0;color:#b8c4d2;font-size:12px;letter-spacing:2px}
 .page{min-height:72vh;padding:24px 14px 42px}
 .main-content{max-width:760px;margin:0 auto 22px;text-align:center}
-.main-content h2{margin:10px 0;color:var(--gold);font-size:clamp(22px,6vw,30px);letter-spacing:1px}
-.main-content p{color:var(--muted);margin:8px 0}
+.main-content h2{margin:10px 0;color:var(--gold);font-size:clamp(22px,6vw,30px)}
+.main-content p{color:var(--muted)}
 .home-hero{max-width:760px;margin:12px auto 25px;padding:30px 18px;border:1px solid #80502f;border-radius:20px;background:linear-gradient(145deg,#182638ee,#101722f5);box-shadow:0 16px 45px #0008;text-align:center}
-.hero-tag{display:inline-block;padding:7px 12px;border:1px solid #79502f;border-radius:99px;color:var(--gold);font-size:11px;letter-spacing:2px;background:#ff8a3214}
-.home-hero h2{font-size:clamp(29px,8vw,44px);line-height:1.1;margin:18px 0 10px;color:#fff}
+.hero-tag{display:inline-block;padding:7px 12px;border:1px solid #79502f;border-radius:99px;color:var(--gold);font-size:11px;letter-spacing:2px}
+.home-hero h2{font-size:clamp(29px,8vw,44px);line-height:1.1;margin:18px 0 10px}
 .home-hero h2 span{color:var(--gold)}
 .home-hero p{color:#c4cbd4;line-height:1.6;max-width:480px;margin:0 auto 22px}
 .hero-stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 .hero-stat{padding:10px 15px;border-radius:12px;background:#0c1420;border:1px solid #344356;color:#dbe3ec;font-size:12px}
-.game-button,.card-button{position:relative;isolation:isolate;overflow:hidden;display:block;width:100%;max-width:380px;margin:13px auto;padding:16px 15px;color:#fff;background:linear-gradient(135deg,#17283a 0%,#1d3044 55%,#172333 100%);border:1px solid #ff9a4a;border-radius:12px;font-size:15px;font-weight:800;letter-spacing:1.3px;cursor:pointer;box-shadow:0 0 0 1px #ff8a321c,0 8px 22px #0005,0 0 18px #ff8a321c;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
-.game-button::before,.card-button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,#ffffff16 48%,transparent 72%);transform:translateX(-120%);transition:transform .55s ease}
-.game-button:hover,.card-button:hover:not(:disabled){transform:translateY(-2px);border-color:#ffd09b;box-shadow:0 8px 24px #0006,0 0 22px #ff8a3250}
-.game-button:hover::before,.card-button:hover:not(:disabled)::before{transform:translateX(120%)}
-.game-button:active,.card-button:active{transform:translateY(1px) scale(.99)}
-.game-button:focus-visible,.card-button:focus-visible{outline:3px solid #ffc078;outline-offset:3px}
-.game-button.secondary{background:linear-gradient(135deg,#101c2b,#1b2b3d);border-color:#60768e;box-shadow:0 6px 18px #0004}
-.game-button span{display:block;font-size:11px;color:#ffc58f;margin-top:6px;font-weight:600;letter-spacing:1.2px}
-.card-button{max-width:none;padding:15px;background:linear-gradient(110deg,#a94d20,#f0782b);border-color:#ffc078;border-radius:10px;font-size:14px;box-shadow:0 7px 20px #ff751c24}
-.card-button:disabled{opacity:.65;cursor:not-allowed;background:#444d58;border-color:#68717c;box-shadow:none}
+.game-button,.card-button{display:block;width:100%;max-width:380px;margin:13px auto;padding:16px 15px;color:#fff;background:linear-gradient(135deg,#17283a,#1d3044 55%,#172333);border:1px solid #ff9a4a;border-radius:12px;font-size:15px;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 22px #0005}
+.game-button.secondary{background:linear-gradient(135deg,#101c2b,#1b2b3d);border-color:#60768e}
+.game-button span{display:block;font-size:11px;color:#ffc58f;margin-top:6px}
+.card-button{max-width:none;padding:15px;background:linear-gradient(110deg,#a94d20,#f0782b);border-color:#ffc078;border-radius:10px;font-size:14px}
+.card-button:disabled{opacity:.65;cursor:not-allowed;background:#444d58}
 .card-button.full-button{background:#612525;border-color:#b83c3c;color:#ffb4b4}
 .tournament-card,.form-card,.result-card{max-width:560px;margin:18px auto;padding:20px;background:linear-gradient(145deg,#121e2c,#0e1621);border:1px solid #59412f;border-left:5px solid var(--orange);box-shadow:0 12px 30px #0006;border-radius:16px}
 .tournament-card h3,.result-card h3{color:var(--gold);font-size:23px;margin:8px 0 16px}
-.tournament-card p,.result-card p{color:#d0d7df;line-height:1.6;margin:10px 0}
+.tournament-card p,.result-card p{color:#d0d7df;line-height:1.6}
 .status{display:inline-block;padding:6px 10px;border-radius:99px;background:#ff8a3218;color:var(--gold);font-size:10px;letter-spacing:1.5px;font-weight:800}
 .slot-info{margin:16px 0;padding:13px;background:#19283a;border:1px solid #46586b;border-radius:11px;color:var(--gold);font-weight:800;text-align:center}
 .slot-full{color:#ffaaaa;border-color:#a94444;background:#351d25}
 .prize-distribution,.tournament-notice{margin:16px 0;padding:15px;background:#172536;border:1px solid #43556a;border-radius:12px;text-align:left}
-.prize-distribution h4,.tournament-notice h4{color:var(--gold);margin:0 0 10px;font-size:16px}
+.prize-distribution h4,.tournament-notice h4{color:var(--gold);margin:0 0 10px}
 .prize-item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;color:#e8edf3;border-bottom:1px solid #354355;font-size:14px}
 .prize-item:last-child{border-bottom:0}
-.prize-amount{color:var(--gold);font-weight:900;white-space:nowrap}
+.prize-amount{color:var(--gold);font-weight:900}
 .tournament-notice{border-left:4px solid var(--orange)}
 .tournament-notice p{color:#d0d7df;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .form-card h3{margin-top:0}
@@ -63,7 +58,6 @@ header p{margin:8px 0 0;color:#b8c4d2;font-size:12px;letter-spacing:2px}
 .upi-id{display:inline-block;padding:8px 12px;background:#e9eef4;border-radius:8px;font-weight:800;color:#17202b;overflow-wrap:anywhere}
 .message{text-align:center;color:var(--gold);padding:12px;overflow-wrap:anywhere}
 .upload-help{color:#b9c5d2;font-size:12px;line-height:1.5;margin:7px 0}
-.upload-status{padding:10px;border-radius:9px;background:#19283a;color:#dce5ee;font-size:13px;margin-top:10px;overflow-wrap:anywhere}
 .result-tournament{max-width:600px;margin:18px auto;background:#111d2b;border:1px solid #59412f;border-left:5px solid var(--orange);border-radius:14px;overflow:hidden}
 .result-tournament summary{padding:18px;color:var(--gold);font-size:17px;font-weight:800;cursor:pointer}
 .result-tournament summary span{display:block;color:#b9c4d0;font-size:12px;margin-top:6px}
@@ -73,23 +67,17 @@ header p{margin:8px 0 0;color:#b8c4d2;font-size:12px;letter-spacing:2px}
 .no-results{color:#d0c6bd;text-align:center;padding:20px}
 footer{text-align:center;padding:22px 12px;background:#0d1520;border-top:1px solid #28384b;color:#8e9baa;font-size:12px}
 .hidden{display:none!important}
-.announcement-section{max-width:760px;margin:24px auto;padding:20px 16px;background:linear-gradient(145deg,#142235,#0e1723);border:1px solid #59412f;border-radius:18px;box-shadow:0 12px 30px #0006;text-align:left;animation:softGlow 4s ease-in-out infinite}
-.announcement-heading{color:var(--gold);text-align:center;font-size:21px;margin:0 0 6px;letter-spacing:1px}
+.announcement-section{max-width:760px;margin:24px auto;padding:20px 16px;background:linear-gradient(145deg,#142235,#0e1723);border:1px solid #59412f;border-radius:18px;box-shadow:0 12px 30px #0006;text-align:left}
+.announcement-heading{color:var(--gold);text-align:center;font-size:21px;margin:0 0 6px}
 .announcement-subtitle{color:var(--muted);text-align:center;font-size:12px;margin:0 0 18px}
-.announcement-card{padding:15px;margin:12px 0;background:#0c1725;border:1px solid #344356;border-left:4px solid var(--orange);border-radius:12px;animation:announcementIn .5s ease both}
-.announcement-card.important{border:1px solid var(--orange);border-left:5px solid #ff6b22;background:linear-gradient(110deg,#302014,#111b29);box-shadow:0 0 18px #ff8a3220}
+.announcement-card{padding:15px;margin:12px 0;background:#0c1725;border:1px solid #344356;border-left:4px solid var(--orange);border-radius:12px}
+.announcement-card.important{border:1px solid var(--orange);border-left:5px solid #ff6b22;background:linear-gradient(110deg,#302014,#111b29)}
 .announcement-card h3{color:var(--gold);font-size:16px;margin:0 0 8px}
 .announcement-card p{color:#d0d7df;font-size:14px;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .announcement-date{display:block;color:#9eacbb;font-size:11px;margin-top:10px}
-.announcement-tag{display:inline-block;padding:4px 8px;margin-bottom:9px;border-radius:20px;background:#ff8a3224;color:#ffc078;font-size:10px;font-weight:900;letter-spacing:1px}
+.announcement-tag{display:inline-block;padding:4px 8px;margin-bottom:9px;border-radius:20px;background:#ff8a3224;color:#ffc078;font-size:10px;font-weight:900}
 .announcement-empty{color:#aeb9c6;text-align:center;padding:15px;font-size:13px}
-@keyframes announcementIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
-@keyframes softGlow{0%,100%{box-shadow:0 0 12px #ff8a3210}50%{box-shadow:0 0 25px #ff8a3235}}
-.home-hero{animation:announcementIn .7s ease both}
-.tournament-card,.result-tournament,.form-card{animation:announcementIn .45s ease both}
-.game-button,.card-button{-webkit-tap-highlight-color:transparent}
 @media(min-width:700px){.page{padding-top:36px}.home-hero{padding:48px 30px}.tournament-card,.form-card{padding:24px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 
@@ -136,18 +124,31 @@ footer{text-align:center;padding:22px 12px;background:#0d1520;border-top:1px sol
 <h3 id="selectedTournamentName" style="color:#ffbd76"></h3>
 <p id="selectedTournamentDetails"></p>
 <p id="formSlotInfo" class="slot-info"></p>
+
 <form id="playerForm">
-<label for="playerName">Player 1 Name</label><input id="playerName" type="text" minlength="2" maxlength="40" placeholder="Enter Player 1 name" required>
-<label for="playerUID">Player 1 Free Fire UID</label><input id="playerUID" type="text" maxlength="30" placeholder="Enter Player 1 game UID" required>
+<label for="playerName">Player 1 Name</label>
+<input id="playerName" type="text" minlength="2" maxlength="40" placeholder="Enter Player 1 name" required>
+
+<label for="playerUID">Player 1 Free Fire UID</label>
+<input id="playerUID" type="text" maxlength="30" placeholder="Enter Player 1 game UID" required>
+
 <div id="duoFields" class="hidden">
-<label for="player2Name">Player 2 Name</label><input id="player2Name" type="text" minlength="2" maxlength="40" placeholder="Enter Player 2 name">
-<label for="player2UID">Player 2 Free Fire UID</label><input id="player2UID" type="text" maxlength="30" placeholder="Enter Player 2 game UID">
-<label for="duoTeamName">Team Name (Optional)</label><input id="duoTeamName" type="text" maxlength="40" placeholder="Enter team name (optional)">
+<label for="player2Name">Player 2 Name</label>
+<input id="player2Name" type="text" minlength="2" maxlength="40" placeholder="Enter Player 2 name">
+<label for="player2UID">Player 2 Free Fire UID</label>
+<input id="player2UID" type="text" maxlength="30" placeholder="Enter Player 2 game UID">
+<label for="duoTeamName">Team Name (Optional)</label>
+<input id="duoTeamName" type="text" maxlength="40" placeholder="Enter team name (optional)">
 </div>
-<label for="playerPhone">Captain's Mobile Number</label><input id="playerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" placeholder="Enter mobile number" required>
+
+<label for="playerPhone">Captain's Mobile Number</label>
+<input id="playerPhone" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" placeholder="Enter mobile number" required>
+
 <div id="squadFields" class="hidden">
-<label for="teamName">Team Name</label><input id="teamName" type="text" minlength="2" maxlength="40" placeholder="Enter team name">
-<label for="teamMembers">Team Members' Names and UIDs</label><textarea id="teamMembers" maxlength="500" placeholder="Enter other team members' details"></textarea>
+<label for="teamName">Team Name</label>
+<input id="teamName" type="text" minlength="2" maxlength="40" placeholder="Enter team name">
+<label for="teamMembers">Team Members' Names and UIDs</label>
+<textarea id="teamMembers" maxlength="500" placeholder="Enter other team members' details"></textarea>
 </div>
 
 <div class="payment-panel">
@@ -156,16 +157,16 @@ footer{text-align:center;padding:22px 12px;background:#0d1520;border-top:1px sol
 <img src="payment-qr-3.png?v=2" alt="MVP tournament UPI payment QR code">
 <div class="upi-id">UPI: 9120274369@naviaxis</div>
 <p>Receiver: VIVEK SINGH</p>
-<p>Keep your payment confirmation for reference. Registration is submitted only after the payment screenshot uploads successfully.</p>
+<p>After payment, enter the UPI UTR or transaction reference number shown in your payment app.</p>
 </div>
 
-<label for="paymentScreenshot">Upload Payment Screenshot (Required)</label>
-<input id="paymentScreenshot" type="file" accept="image/jpeg,image/png,image/webp" required>
-<p class="upload-help">Accepted formats: JPG, PNG or WEBP. Maximum file size: 5 MB.</p>
-<div id="uploadStatus" class="upload-status" aria-live="polite">No payment screenshot selected.</div>
+<label for="utrNumber">UPI UTR / Transaction Reference Number</label>
+<input id="utrNumber" type="text" inputmode="numeric" autocomplete="off" minlength="8" maxlength="22" placeholder="Enter payment reference number" required>
+<p class="upload-help">Enter the exact transaction reference shown in your UPI app. Do not enter your UPI PIN or password.</p>
 
-<button class="card-button" id="submitButton" type="submit">UPLOAD SCREENSHOT &amp; SUBMIT REGISTRATION</button>
+<button class="card-button" id="submitButton" type="submit">SUBMIT REGISTRATION</button>
 </form>
+
 <p id="formMessage" class="message" aria-live="polite"></p>
 </div>
 <button class="game-button secondary" onclick="backToTournaments()">← BACK TO TOURNAMENTS</button>
@@ -200,7 +201,7 @@ document.getElementById("tournamentHeading").textContent=mode.toUpperCase()+" TO
 document.getElementById("tournamentSubheading").textContent="SELECT A TOURNAMENT TO REGISTER";
 document.getElementById("tournamentList").innerHTML='<p class="message">Loading tournaments...</p>';
 if(window.loadTournaments)window.loadTournaments(mode);
-else document.getElementById("tournamentList").innerHTML='<p class="message">Tournament service is not available.</p>'
+else document.getElementById("tournamentList").innerHTML='<p class="message">Tournament service is not available.</p>';
 }
 function backToModes(){hideAll();document.getElementById("registrationSection").classList.remove("hidden")}
 
@@ -223,28 +224,22 @@ document.getElementById("player2UID").required=duo;
 document.getElementById("teamName").required=squad;
 document.getElementById("teamMembers").required=squad;
 document.getElementById("formMessage").textContent="";
-document.getElementById("uploadStatus").textContent="No payment screenshot selected.";
 document.getElementById("playerForm").reset();
 }
-
 window.openPlayerForm=openPlayerForm;
+
 function backToTournaments(){hideAll();document.getElementById("tournamentSection").classList.remove("hidden")}
 function showResultsMode(mode){
 const list=document.getElementById("resultsList");
 list.innerHTML='<p class="message">Loading '+mode+' results...</p>';
 if(window.loadResults)window.loadResults(mode);
-else list.innerHTML='<p class="message">Results service is not available.</p>'
+else list.innerHTML='<p class="message">Results service is not available.</p>';
 }
 </script>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import{
-getFirestore,collection,getDocs,doc,runTransaction,serverTimestamp
-}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import{
-getStorage,ref,uploadBytes,getDownloadURL,deleteObject
-}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-storage.js";
+import{getFirestore,collection,getDocs,doc,runTransaction,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig={
 apiKey:"AIzaSyBH6jFY_-F20pR4M8wg20Q--2WDdCM8Z3s",
@@ -257,7 +252,6 @@ appId:"1:665678915422:web:cb8acaf9fdf252d097d1cf"
 
 const app=initializeApp(firebaseConfig);
 const db=getFirestore(app);
-const storage=getStorage(app);
 
 /* ANNOUNCEMENTS */
 async function loadAnnouncements(){
@@ -331,6 +325,7 @@ const slots=document.createElement("div");
 slots.className="slot-info";
 slots.textContent=valid?registered+" / "+maximum+" Slots Filled":"Slot limit not configured";
 if(full||!valid)slots.classList.add("slot-full");
+
 const prizeBox=document.createElement("div");
 prizeBox.className="prize-distribution";
 const prizeTitle=document.createElement("h4");
@@ -352,6 +347,7 @@ value.textContent="₹"+Number(amount).toLocaleString("en-IN");
 item.append(rank,value);
 prizeBox.appendChild(item);
 }
+
 const button=document.createElement("button");
 button.className="card-button";
 if(full){
@@ -367,6 +363,7 @@ button.addEventListener("click",()=>window.openPlayerForm({...t,id:ds.id}));
 }
 card.append(status,name,date,time,fee,slots);
 if(hasPrize)card.appendChild(prizeBox);
+
 const note=String(t.note||"").trim();
 if(note){
 const notice=document.createElement("div");
@@ -462,38 +459,13 @@ list.innerHTML='<p class="message">Unable to load results. Please try again.</p>
 }
 window.loadResults=loadResults;
 
-/* PAYMENT SCREENSHOT + REGISTRATION */
+/* UTR REGISTRATION - NO SCREENSHOT OR STORAGE UPLOAD */
 const playerForm=document.getElementById("playerForm");
 const submitButton=document.getElementById("submitButton");
 const formMessage=document.getElementById("formMessage");
-const screenshotInput=document.getElementById("paymentScreenshot");
-const uploadStatus=document.getElementById("uploadStatus");
-
-const allowedTypes=["image/jpeg","image/png","image/webp"];
-const maxFileSize=5*1024*1024;
-
-screenshotInput.addEventListener("change",()=>{
-const file=screenshotInput.files[0];
-if(!file){
-uploadStatus.textContent="No payment screenshot selected.";
-return;
-}
-if(!allowedTypes.includes(file.type)){
-screenshotInput.value="";
-uploadStatus.textContent="Invalid file type. Please select JPG, PNG or WEBP.";
-return;
-}
-if(file.size>maxFileSize){
-screenshotInput.value="";
-uploadStatus.textContent="File is too large. Maximum size is 5 MB.";
-return;
-}
-uploadStatus.textContent="Selected: "+file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
-});
 
 playerForm.addEventListener("submit",async event=>{
 event.preventDefault();
-
 if(submitButton.disabled)return;
 
 const tournament=window.selectedTournament;
@@ -512,7 +484,7 @@ const player2Name=category==="Duo"?value("player2Name"):"";
 const player2UID=category==="Duo"?value("player2UID"):"";
 const teamName=category==="Squad"?value("teamName"):category==="Duo"?value("duoTeamName"):"";
 const teamMembers=category==="Squad"?value("teamMembers"):"";
-const screenshot=screenshotInput.files[0];
+const utrNumber=value("utrNumber");
 
 if(playerName.length<2||playerName.length>40){
 formMessage.textContent="Player 1 name must be between 2 and 40 characters.";return;
@@ -545,43 +517,19 @@ formMessage.textContent="Enter team members' details (maximum 500 characters).";
 if(!["Solo","Duo","Squad"].includes(category)){
 formMessage.textContent="Invalid tournament category.";return;
 }
-if(!screenshot){
-formMessage.textContent="Please upload your payment screenshot before submitting.";
-screenshotInput.focus();return;
-}
-if(!allowedTypes.includes(screenshot.type)||screenshot.size>maxFileSize){
-formMessage.textContent="Choose a JPG, PNG or WEBP image up to 5 MB.";
+if(!/^[0-9]{8,22}$/.test(utrNumber)){
+formMessage.textContent="Enter a valid transaction reference number using 8 to 22 digits.";
+document.getElementById("utrNumber").focus();
 return;
 }
 
 submitButton.disabled=true;
-submitButton.textContent="UPLOADING SCREENSHOT...";
-formMessage.textContent="Uploading payment screenshot. Please wait...";
-uploadStatus.textContent="Uploading "+screenshot.name+"...";
-
-let uploadedFileRef=null;
+submitButton.textContent="SUBMITTING...";
+formMessage.textContent="Submitting your registration. Please wait...";
 
 try{
 const registrationRef=doc(collection(db,"registrations"));
 const tournamentRef=doc(db,"tournaments",tournament.id);
-
-const extension=screenshot.type==="image/png"?"png":screenshot.type==="image/webp"?"webp":"jpg";
-const storagePath="paymentProofs/"+registrationRef.id+"_"+Date.now()+"."+extension;
-uploadedFileRef=ref(storage,storagePath);
-
-await uploadBytes(uploadedFileRef,screenshot,{
-contentType:screenshot.type,
-customMetadata:{
-registrationId:registrationRef.id,
-tournamentId:tournament.id
-}
-});
-
-const screenshotURL=await getDownloadURL(uploadedFileRef);
-
-uploadStatus.textContent="Screenshot uploaded. Saving registration...";
-submitButton.textContent="SAVING REGISTRATION...";
-formMessage.textContent="Payment screenshot uploaded. Confirming your tournament slot...";
 
 await runTransaction(db,async transaction=>{
 const tournamentSnapshot=await transaction.get(tournamentRef);
@@ -610,8 +558,7 @@ tournamentId:tournament.id,
 tournamentName:latest.name||"Tournament",
 teamName,
 teamMembers,
-paymentScreenshot:screenshotURL,
-paymentScreenshotPath:storagePath,
+utrNumber,
 status:"Pending",
 createdAt:serverTimestamp()
 };
@@ -623,8 +570,7 @@ lastRegistrationId:registrationRef.id
 transaction.set(registrationRef,registrationData);
 });
 
-formMessage.textContent="Registration submitted successfully! Payment is Pending Verification. We will contact you after checking your payment.";
-uploadStatus.textContent="Payment screenshot uploaded successfully.";
+formMessage.textContent="Registration submitted successfully! Your payment is Pending Verification. The organizer will contact you after checking your UTR.";
 playerForm.reset();
 window.selectedTournament=null;
 
@@ -639,13 +585,6 @@ window.loadTournaments(category);
 console.error("Registration error:",error);
 console.error("Error code:",error.code);
 console.error("Error message:",error.message);
-
-/* Remove uploaded screenshot if Firestore registration failed. */
-if(uploadedFileRef){
-try{await deleteObject(uploadedFileRef);}catch(cleanupError){
-console.warn("Uploaded screenshot cleanup failed:",cleanupError);
-}
-}
 
 if(error.message==="TOURNAMENT_FULL"){
 formMessage.textContent="Sorry! This tournament is now full.";
@@ -664,16 +603,10 @@ formMessage.textContent="This tournament has an invalid slot configuration. Cont
 else if(error.message==="CATEGORY_MISMATCH"){
 formMessage.textContent="Tournament category does not match. Contact the organizer.";
 }
-else if(error.code==="storage/unauthorized"||error.code==="storage/unauthenticated"){
-formMessage.textContent="Screenshot upload was blocked by Firebase Storage rules. Please contact the organizer.";
-}
-else if(error.code==="storage/canceled"){
-formMessage.textContent="Screenshot upload was cancelled. Please try again.";
-}
 else if(error.code==="permission-denied"){
-formMessage.textContent="Firestore permission denied. Please update and publish the Firestore rules.";
+formMessage.textContent="Firestore permission denied. We need to update and publish Firestore Rules.";
 }
-else if(error.code==="unavailable"||error.code==="storage/retry-limit-exceeded"){
+else if(error.code==="unavailable"){
 formMessage.textContent="Network problem. Check your internet connection and try again.";
 }
 else{
@@ -681,7 +614,7 @@ formMessage.textContent="Registration failed: "+(error.message||"Unknown error")
 }
 }finally{
 submitButton.disabled=false;
-submitButton.textContent="UPLOAD SCREENSHOT & SUBMIT REGISTRATION";
+submitButton.textContent="SUBMIT REGISTRATION";
 }
 });
 
