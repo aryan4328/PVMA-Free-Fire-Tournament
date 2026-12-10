@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,13 +50,7 @@ header p{margin:8px 0 0;color:#b8c4d2;font-size:12px;letter-spacing:2px}
 .form-card input:focus,.form-card textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff8a3220}
 .form-card textarea{min-height:90px;resize:vertical}
 .form-card input::placeholder,.form-card textarea::placeholder{color:#8290a0}
-.payment-panel{margin:20px 0;padding:17px;text-align:center;background:#f7f8fa;color:#17202b;border-radius:14px}
-.payment-panel h4{margin:0 0 7px;color:#17202b;font-size:17px}
-.payment-panel p{color:#4b5563;font-size:13px;line-height:1.5}
-.payment-panel img{display:block;width:min(100%,260px);height:auto;margin:12px auto;border-radius:8px;border:1px solid #e1e5ea}
-.upi-id{display:inline-block;padding:8px 12px;background:#e9eef4;border-radius:8px;font-weight:800;color:#17202b;overflow-wrap:anywhere}
 .message{text-align:center;color:var(--gold);padding:12px;overflow-wrap:anywhere}
-.upload-help{color:#b9c5d2;font-size:12px;line-height:1.5;margin:7px 0}
 .result-tournament{max-width:600px;margin:18px auto;background:#111d2b;border:1px solid #59412f;border-left:5px solid var(--orange);border-radius:14px;overflow:hidden}
 .result-tournament summary{padding:18px;color:var(--gold);font-size:17px;font-weight:800;cursor:pointer}
 .result-tournament summary span{display:block;color:#b9c4d0;font-size:12px;margin-top:6px}
@@ -150,19 +143,6 @@ footer{text-align:center;padding:22px 12px;background:#0d1520;border-top:1px sol
 <label for="teamMembers">Team Members' Names and UIDs</label>
 <textarea id="teamMembers" maxlength="500" placeholder="Enter other team members' details"></textarea>
 </div>
-
-<div class="payment-panel">
-<h4>💳 ENTRY FEE PAYMENT</h4>
-<p>Scan this UPI QR code to pay the tournament entry fee. Please verify the receiver name before paying.</p>
-<img src="payment-qr-3.png?v=2" alt="MVP tournament UPI payment QR code">
-<div class="upi-id">UPI: 9120274369@naviaxis</div>
-<p>Receiver: VIVEK SINGH</p>
-<p>After payment, enter the UPI UTR or transaction reference number shown in your payment app.</p>
-</div>
-
-<label for="utrNumber">UPI UTR / Transaction Reference Number</label>
-<input id="utrNumber" type="text" inputmode="numeric" autocomplete="off" minlength="8" maxlength="22" placeholder="Enter payment reference number" required>
-<p class="upload-help">Enter the exact transaction reference shown in your UPI app. Do not enter your UPI PIN or password.</p>
 
 <button class="card-button" id="submitButton" type="submit">SUBMIT REGISTRATION</button>
 </form>
@@ -459,7 +439,7 @@ list.innerHTML='<p class="message">Unable to load results. Please try again.</p>
 }
 window.loadResults=loadResults;
 
-/* UTR REGISTRATION - NO SCREENSHOT OR STORAGE UPLOAD */
+/* FREE REGISTRATION - NO PAYMENT OR UTR */
 const playerForm=document.getElementById("playerForm");
 const submitButton=document.getElementById("submitButton");
 const formMessage=document.getElementById("formMessage");
@@ -484,7 +464,6 @@ const player2Name=category==="Duo"?value("player2Name"):"";
 const player2UID=category==="Duo"?value("player2UID"):"";
 const teamName=category==="Squad"?value("teamName"):category==="Duo"?value("duoTeamName"):"";
 const teamMembers=category==="Squad"?value("teamMembers"):"";
-const utrNumber=value("utrNumber");
 
 if(playerName.length<2||playerName.length>40){
 formMessage.textContent="Player 1 name must be between 2 and 40 characters.";return;
@@ -516,11 +495,6 @@ formMessage.textContent="Enter team members' details (maximum 500 characters).";
 }
 if(!["Solo","Duo","Squad"].includes(category)){
 formMessage.textContent="Invalid tournament category.";return;
-}
-if(!/^[0-9]{8,22}$/.test(utrNumber)){
-formMessage.textContent="Enter a valid transaction reference number using 8 to 22 digits.";
-document.getElementById("utrNumber").focus();
-return;
 }
 
 submitButton.disabled=true;
@@ -558,7 +532,6 @@ tournamentId:tournament.id,
 tournamentName:latest.name||"Tournament",
 teamName,
 teamMembers,
-utrNumber,
 status:"Pending",
 createdAt:serverTimestamp()
 };
@@ -570,7 +543,7 @@ lastRegistrationId:registrationRef.id
 transaction.set(registrationRef,registrationData);
 });
 
-formMessage.textContent="Registration submitted successfully! Your payment is Pending Verification. The organizer will contact you after checking your UTR.";
+formMessage.textContent="Registration submitted successfully! Your slot has been reserved.";
 playerForm.reset();
 window.selectedTournament=null;
 
